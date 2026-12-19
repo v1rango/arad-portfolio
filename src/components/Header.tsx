@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { PERSONAL_DATA } from "@/lib/constants";
-import { FiSun, FiMoon, FiChevronDown, FiX, FiMenu } from "react-icons/fi";
+import { FiSun, FiMoon, FiChevronDown, FiX, FiMenu, FiDownload } from "react-icons/fi";
 import Link from "next/link";
 import ScrollProgress from "@/components/ScrollProgress";
 import { useThemeLanguage } from "@/context/ThemeLanguageContext";
@@ -304,6 +304,23 @@ export default function Header({
               {lang === "fa" ? "EN" : "FA"}
             </button>
             
+            <a
+              href="/Arad-Vafaee-Resume.pdf"
+              download="Arad-Vafaee-Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-xl border transition-all hover:scale-105 active:scale-95 cursor-pointer font-mono"
+              style={{
+                borderColor: "rgba(16, 185, 129, 0.4)",
+                backgroundColor: "rgba(16, 185, 129, 0.08)",
+                color: "#10b981",
+              }}
+              title={lang === "fa" ? "دانلود نسخه رسمی PDF رزومه آراد وفایی" : "Download Official PDF Resume"}
+            >
+              <FiDownload className="w-3.5 h-3.5" />
+              <span>{lang === "fa" ? "رزومه PDF" : "Resume"}</span>
+            </a>
+
             <Link
               href="/contact"
               className="px-4 py-2 text-sm font-bold rounded-xl transition-all shadow-md hover:scale-[1.02] active:scale-95"
@@ -469,6 +486,18 @@ export default function Header({
               </Link>
             </div>
           </div>
+
+          <a
+            href="/Arad-Vafaee-Resume.pdf"
+            download="Arad-Vafaee-Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setIsOpen(false)}
+            className="w-full text-center py-2.5 text-xs font-bold rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-400 flex items-center justify-center gap-2 active:scale-95 transition-all mt-2"
+          >
+            <FiDownload className="w-4 h-4 text-emerald-400" />
+            <span>{lang === "fa" ? "دانلود رزومه رسمی آراد وفایی (PDF)" : "Download Official Resume (PDF)"}</span>
+          </a>
 
           <Link
             href="/contact"

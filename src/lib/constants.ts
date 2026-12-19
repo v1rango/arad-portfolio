@@ -116,6 +116,27 @@ export const PERSONAL_DATA = {
     phone: "+989394606013",
   },
   githubUsername: "v1rango",
+  resumeUrl: "/Arad-Vafaee-Resume.pdf",
+  experienceYears: 4,
+  internships: [
+    {
+      companyFa: "وزارت تعاون، کار و رفاه اجتماعی (وزارت کار ایران)",
+      companyEn: "Ministry of Cooperatives, Labour, and Social Welfare",
+      roleFa: "کارآموز توسعه نرم‌افزار و زیرساخت وب",
+      roleEn: "Software & Web Infrastructure Intern",
+      durationFa: "۵ ماه",
+      durationEn: "5 Months",
+    },
+    {
+      companyFa: "مجموعه بین‌المللی ایران‌مال (Iran Mall)",
+      companyEn: "Iran Mall International Complex",
+      roleFa: "کارآموز فناوری اطلاعات و توسعه پورتال‌های وب",
+      roleEn: "IT & Web Portals Intern",
+      durationFa: "۳ ماه",
+      durationEn: "3 Months",
+    },
+  ],
+  academies: ["freeCodeCamp", "Udemy", "Coursera"],
 };
 
 export const SERVICES_DATA: ServiceItem[] = [

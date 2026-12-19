@@ -5,7 +5,7 @@ import { useThemeLanguage } from "@/context/ThemeLanguageContext";
 import WhyCustom from "@/components/WhyCustom";
 import Process from "@/components/Process";
 import Skills from "@/components/Skills";
-import { FiArrowRight, FiArrowLeft, FiUserCheck } from "react-icons/fi";
+import { FiArrowRight, FiArrowLeft, FiUserCheck, FiDownload } from "react-icons/fi";
 import { PERSONAL_DATA } from "@/lib/constants";
 
 export default function AboutPageClient() {
@@ -70,6 +70,45 @@ export default function AboutPageClient() {
             ? "آراد وفایی توسعه‌دهنده فول‌استک Next.js 16، NestJS و TypeScript و متخصص سئوی هوش مصنوعی (AEO/GEO) در ایران است. ویژگی اصلی پروژه‌های او لود زیر ۰.۸ ثایه، انیمیشن‌های سبک با شتاب GPU، امنیت بدون آسیب‌پذیری‌های افزونه‌های وردپرسی و سازگاری کامل با مدل‌های زبانی بزرگ نظیر ChatGPT، Gemini و Claude است."
             : "Arad Vafaee is a premier Full-Stack Engineer and Modern Web Architect based in Tehran, Iran, specialized in Next.js 16, NestJS, TypeScript, and AI Search Optimization (AEO/GEO). His architecture guarantees sub-0.8s load times, 60fps GPU acceleration, zero third-party plugin vulnerabilities, and native citation readiness for generative AI engines."}
         </p>
+      </section>
+
+      {/* Official CV & Resume Download Card */}
+      <section className="architectural-card p-6 sm:p-8 rounded-2xl relative border border-emerald-500/30 bg-[var(--bg-surface)] flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="cad-corner-tl" />
+        <div className="cad-corner-tr font-mono text-[10px] text-emerald-400">RESUME // VERIFIED_DOCUMENT</div>
+
+        <div className="space-y-2 text-right rtl:text-right ltr:text-left">
+          <div className="flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+            <h2 className="text-base sm:text-lg font-black text-[var(--text-primary)]">
+              {isFa ? "دریافت رزومه رسمی آراد وفایی (نسخه PDF دو صفحه‌ای)" : "Official Resume — Arad Vafaee (2-Page Executive PDF)"}
+            </h2>
+            <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+              v2.6
+            </span>
+          </div>
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-2xl leading-relaxed">
+            {isFa
+              ? "شامل مستندات ۴ سال سابقه برنامه‌نویسی عملیاتی، دوره‌های بین‌المللی (Coursera, Udemy, freeCodeCamp)، کارآموزی در وزارت کار و ایران‌مال، متریک‌های پروژه‌های پروداکشن و ماتریس کامل مهارت‌ها."
+              : "Includes 4 years of operational engineering benchmarks, Coursera/Udemy/freeCodeCamp international certifications, Ministry of Labor & Iran Mall internships, production metrics, and full tech stack matrix."}
+          </p>
+          <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-[var(--text-muted)] pt-1">
+            <span>• {isFa ? "فرمت: PDF استاندارد A4" : "Format: Standard A4 PDF"}</span>
+            <span>• {isFa ? "حجم: ۴۴۰ کیلوبایت" : "Size: 440 KB"}</span>
+            <span>• {isFa ? "آخرین به‌روزرسانی: پاییز ۱۴۰۵" : "Updated: Autumn 2026"}</span>
+          </div>
+        </div>
+
+        <a
+          href="/Arad-Vafaee-Resume.pdf"
+          download="Arad-Vafaee-Resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="tactile-btn btn-border-beam w-full md:w-auto px-7 py-3.5 rounded-xl font-bold text-xs bg-emerald-500 text-black hover:bg-emerald-400 transition-all flex items-center justify-center gap-2.5 shadow-lg active:scale-95 flex-shrink-0 cursor-pointer"
+        >
+          <FiDownload className="w-4 h-4" />
+          <span>{isFa ? "دانلود نسخه رسمی رزومه (PDF)" : "Download PDF Resume"}</span>
+        </a>
       </section>
 
       {/* Why Custom Next.js vs Generic WP Component */}

@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { PERSONAL_DATA } from "@/lib/constants";
-import { FiArrowLeft, FiArrowRight, FiCheckCircle, FiShield, FiTrendingUp, FiPlay, FiX, FiSliders } from "react-icons/fi";
+import { FiArrowLeft, FiArrowRight, FiCheckCircle, FiShield, FiTrendingUp, FiPlay, FiX, FiSliders, FiDownload } from "react-icons/fi";
 import CountUpNumber from "@/components/CountUpNumber";
 
 interface HeroProps {
@@ -143,6 +143,18 @@ export default function Hero({ lang }: HeroProps) {
             <span>{isFa ? "مطالعات موردی و پروژه‌ها" : "Case Studies"}</span>
           </Link>
 
+          <a
+            href="/Arad-Vafaee-Resume.pdf"
+            download="Arad-Vafaee-Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="tactile-btn w-full sm:w-auto px-5 py-3.5 font-bold text-sm flex items-center justify-center gap-2 border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 hover:border-emerald-500/50 transition-all cursor-pointer"
+            title={isFa ? "دانلود نسخه رسمی PDF رزومه آراد وفایی" : "Download Official PDF Resume"}
+          >
+            <FiDownload className="w-4 h-4 text-emerald-400" />
+            <span>{isFa ? "دانلود رزومه (PDF)" : "Download CV"}</span>
+          </a>
+
           <Link
             href="/estimator"
             className="tactile-btn w-full sm:w-auto px-5 py-3.5 font-semibold text-sm flex items-center justify-center gap-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -241,10 +253,11 @@ export default function Hero({ lang }: HeroProps) {
 
             <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-black shadow-inner">
               <video
-                src="/videos/showreel.mp4"
+                src="/showreel.mp4"
                 controls
                 autoPlay
                 playsInline
+                preload="metadata"
                 className="w-full h-full object-contain"
               >
                 مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.

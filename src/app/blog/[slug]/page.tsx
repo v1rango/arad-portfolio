@@ -265,7 +265,7 @@ export default async function BlogPostPage({ params }: Props) {
                 <span>مشاوره مستقیم در تلگرام</span>
               </a>
               <Link
-                href="/#estimator"
+                href="/estimator"
                 className="px-6 py-3 rounded-2xl font-bold text-xs sm:text-sm border border-white/20 bg-white/5 text-white hover:bg-white/10 transition-all"
               >
                 محاسبه آنلاین هزینه پروژه

@@ -95,6 +95,20 @@ export default function Footer({ lang }: FooterProps) {
                 {isFa ? "ارتباط مستقیم و سفارش" : "Contact & Inquiry"}
               </Link>
             </li>
+            <li>
+              <a
+                href="/Arad-Vafaee-Resume.pdf"
+                download="Arad-Vafaee-Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-emerald-400 hover:text-emerald-300 font-bold transition-colors inline-flex items-center gap-1.5"
+              >
+                <span>{isFa ? "دانلود رزومه رسمی (PDF)" : "Download Official Resume (PDF)"}</span>
+                <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-emerald-500/10 border border-emerald-500/30">
+                  440KB
+                </span>
+              </a>
+            </li>
           </ul>
         </div>
 

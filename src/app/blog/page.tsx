@@ -154,7 +154,7 @@ export default function BlogArchivePage() {
             </p>
             <div className="pt-2">
               <Link
-                href="/#contact"
+                href="/contact"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-emerald-500 text-black font-bold text-xs sm:text-sm hover:scale-105 transition-all shadow-lg shadow-emerald-500/20"
               >
                 <FiLayers className="w-4 h-4" />
