@@ -119,8 +119,9 @@ export default function Header({
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
           
-                    <Link
+          <Link
             href="/"
+            prefetch={false}
             className="flex items-center gap-2.5 group shrink-0 whitespace-nowrap"
           >
             <div className="relative w-10 h-10 flex-shrink-0">
@@ -322,6 +323,7 @@ export default function Header({
 
             <Link
               href="/contact"
+              prefetch={false}
               className="px-4 py-2 text-xs font-bold rounded-xl transition-all shadow-md hover:scale-[1.02] active:scale-95 whitespace-nowrap shrink-0"
               style={{
                 backgroundColor: "var(--accent)",
@@ -509,6 +511,7 @@ export default function Header({
 
           <Link
             href="/contact"
+            prefetch={false}
             onClick={() => setIsOpen(false)}
             className="mt-3 w-full text-center py-3 text-sm font-extrabold rounded-xl shadow-lg transition-all active:scale-95"
             style={{

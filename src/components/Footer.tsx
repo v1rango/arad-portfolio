@@ -62,37 +62,37 @@ export default function Footer({ lang }: FooterProps) {
           </p>
           <ul className="space-y-2 text-xs">
             <li>
-              <Link href="/" className="hover:text-[var(--text-primary)] transition-colors">
+              <Link href="/" prefetch={false} className="hover:text-[var(--text-primary)] transition-colors">
                 {isFa ? "صفحه اصلی" : "Home"}
               </Link>
             </li>
             <li>
-              <Link href="/services" className="hover:text-[var(--text-primary)] transition-colors">
+              <Link href="/services" prefetch={false} className="hover:text-[var(--text-primary)] transition-colors">
                 {isFa ? "خدمات تخصصی مهندسی" : "Specialized Services"}
               </Link>
             </li>
             <li>
-              <Link href="/case-studies" className="hover:text-[var(--text-primary)] transition-colors">
+              <Link href="/case-studies" prefetch={false} className="hover:text-[var(--text-primary)] transition-colors">
                 {isFa ? "مطالعات موردی و پروژه‌ها" : "Case Studies & Work"}
               </Link>
             </li>
             <li>
-              <Link href="/about" className="hover:text-[var(--text-primary)] transition-colors">
+              <Link href="/about" prefetch={false} className="hover:text-[var(--text-primary)] transition-colors">
                 {isFa ? "درباره و روش کار" : "About & Methodology"}
               </Link>
             </li>
             <li>
-              <Link href="/estimator" className="hover:text-[var(--text-primary)] transition-colors">
+              <Link href="/estimator" prefetch={false} className="hover:text-[var(--text-primary)] transition-colors">
                 {isFa ? "محاسبه‌گر آنلاین هزینه" : "Online Cost Estimator"}
               </Link>
             </li>
             <li>
-              <Link href="/blog" className="hover:text-[var(--text-primary)] transition-colors">
+              <Link href="/blog" prefetch={false} className="hover:text-[var(--text-primary)] transition-colors">
                 {isFa ? "پایگاه دانش مهندسی وبلاگ" : "Engineering Blog"}
               </Link>
             </li>
             <li>
-              <Link href="/contact" className="hover:text-[var(--text-primary)] transition-colors">
+              <Link href="/contact" prefetch={false} className="hover:text-[var(--text-primary)] transition-colors">
                 {isFa ? "ارتباط مستقیم و سفارش" : "Contact & Inquiry"}
               </Link>
             </li>
@@ -127,17 +127,17 @@ export default function Footer({ lang }: FooterProps) {
           </p>
           <ul className="space-y-2 text-xs">
             <li>
-              <Link href="/services/corporate" className="hover:text-[var(--accent)] transition-colors">
+              <Link href="/services/corporate" prefetch={false} className="hover:text-[var(--accent)] transition-colors">
                 {isFa ? "طراحی سایت شرکتی و کلینیک" : "Corporate & Clinic Web"}
               </Link>
             </li>
             <li>
-              <Link href="/services/ecommerce" className="hover:text-[var(--accent)] transition-colors">
+              <Link href="/services/ecommerce" prefetch={false} className="hover:text-[var(--accent)] transition-colors">
                 {isFa ? "طراحی فروشگاه آنلاین پرسرعت" : "Headless E-Commerce"}
               </Link>
             </li>
             <li>
-              <Link href="/services/web-app" className="hover:text-[var(--accent)] transition-colors">
+              <Link href="/services/web-app" prefetch={false} className="hover:text-[var(--accent)] transition-colors">
                 {isFa ? "طراحی وب‌اپلیکیشن و اتوماسیون" : "Web Apps & Automation"}
               </Link>
             </li>

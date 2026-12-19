@@ -83,12 +83,14 @@ export default function PortfolioContainer() {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
                 <Link
                   href="/contact"
+                  prefetch={false}
                   className="btn-border-beam tactile-btn w-full sm:w-auto px-8 py-3.5 font-bold text-xs text-[var(--text-primary)] active:scale-95"
                 >
                   {isFa ? "درخواست مشاوره و شروع پروژه" : "Book Technical Consultation"}
                 </Link>
                 <Link
                   href="/estimator"
+                  prefetch={false}
                   className="tactile-btn w-full sm:w-auto px-7 py-3.5 text-xs font-bold text-[var(--text-primary)]"
                 >
                   {isFa ? "محاسبه آنلاین هزینه" : "Interactive Cost Estimator"}

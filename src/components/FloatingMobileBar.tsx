@@ -56,6 +56,7 @@ export default function FloatingMobileBar({ lang = "en" }: FloatingMobileBarProp
 
         <Link
           href="/contact"
+          prefetch={false}
           className="flex-[1.4] flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-black shadow-lg active:scale-95 transition-all bg-[var(--text-primary)] text-[var(--bg-primary)] font-sans"
         >
           <FiZap className="w-4 h-4" />

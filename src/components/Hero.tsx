@@ -55,7 +55,7 @@ export default function Hero({ lang }: HeroProps) {
       <div className="max-w-5xl mx-auto flex flex-col items-center text-center z-10">
         
         {/* Avatar with Minimal Status Ring */}
-        <div className="relative mb-6 animate-fade-in-up [animation-duration:500ms]">
+        <div className="relative mb-6">
           <div className="relative w-24 h-24 sm:w-28 sm:h-28">
             <div className="w-full h-full rounded-full p-1 border border-[var(--border)] bg-[var(--bg-surface)] shadow-2xl overflow-hidden group">
               <Image
@@ -76,7 +76,7 @@ export default function Hero({ lang }: HeroProps) {
         </div>
 
         {/* Status Pill Badge */}
-        <div className="telemetry-pill mb-6 animate-fade-in-up [animation-duration:600ms]">
+        <div className="telemetry-pill mb-6">
           <span className="flex h-2 w-2 relative">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--pop)] opacity-60"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--pop)]"></span>
@@ -91,7 +91,7 @@ export default function Hero({ lang }: HeroProps) {
         </div>
 
         {/* Formal Typographic Headline */}
-        <div className="w-full flex justify-center mb-6 animate-fade-in-up [animation-duration:700ms]">
+        <div className="w-full flex justify-center mb-6">
           {isFa ? (
             <h1
               className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.3] sm:leading-[1.22] max-w-4xl"
@@ -115,7 +115,7 @@ export default function Hero({ lang }: HeroProps) {
 
         {/* Subtitle covering ALL fields (Web, Apps, Bots, AI, Speed, SEO/AEO/GEO) */}
         <p
-          className="text-sm sm:text-base lg:text-lg max-w-3xl mx-auto leading-relaxed mb-10 animate-fade-in-up [animation-duration:800ms]"
+          className="text-sm sm:text-base lg:text-lg max-w-3xl mx-auto leading-relaxed mb-10"
           style={{ color: "var(--text-secondary)" }}
         >
           {isFa ? (
@@ -130,9 +130,10 @@ export default function Hero({ lang }: HeroProps) {
         </p>
 
         {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto mb-12 flex-wrap animate-fade-in-up [animation-duration:900ms]">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto mb-12 flex-wrap">
           <Link
             href="/contact"
+            prefetch={false}
             className="btn-border-beam tactile-btn w-full sm:w-auto px-7 py-3.5 font-bold text-sm flex items-center justify-center gap-2.5 active:scale-95 text-[var(--text-primary)]"
           >
             <span>{isFa ? "مشاوره و شروع پروژه" : "Book Consultation"}</span>
@@ -141,6 +142,7 @@ export default function Hero({ lang }: HeroProps) {
 
           <Link
             href="/case-studies"
+            prefetch={false}
             className="tactile-btn w-full sm:w-auto px-6 py-3.5 font-bold text-sm flex items-center justify-center gap-2"
           >
             <span>{isFa ? "مطالعات موردی و پروژه‌ها" : "Case Studies"}</span>
@@ -165,6 +167,7 @@ export default function Hero({ lang }: HeroProps) {
 
           <Link
             href="/estimator"
+            prefetch={false}
             className="tactile-btn w-full sm:w-auto px-5 py-3.5 font-semibold text-sm flex items-center justify-center gap-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
           >
             <FiSliders className="w-4 h-4" />

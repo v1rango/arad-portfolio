@@ -152,6 +152,7 @@ export default function Projects({ lang }: ProjectsProps) {
                   {proj.caseStudyUrl && (
                     <Link
                       href={proj.caseStudyUrl}
+                      prefetch={false}
                       className="tactile-btn px-3 py-1.5 text-xs font-bold gap-1.5"
                       aria-label={`${isFa ? "مطالعه موردی" : "Case Study"} — ${isFa ? proj.titleFa : proj.titleEn}`}
                     >
@@ -195,6 +196,7 @@ export default function Projects({ lang }: ProjectsProps) {
         <div className="mt-12 text-center">
           <Link
             href="/case-studies"
+            prefetch={false}
             className="tactile-btn px-7 py-3.5 text-xs font-bold text-[var(--text-primary)] gap-2 shadow-md"
           >
             <span>{isFa ? "مشاهده تمام پروژه‌ها و گزارشات فنی" : "Explore All Case Studies & Architecture Reports"}</span>
