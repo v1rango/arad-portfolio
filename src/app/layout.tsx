@@ -30,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" dir="ltr" data-theme="dark" className={`${vazirmatn.variable}`}>
+    <html lang="en" dir="ltr" data-theme="dark" suppressHydrationWarning className={`${vazirmatn.variable}`}>
       <head>
         <script
           dangerouslySetInnerHTML={{

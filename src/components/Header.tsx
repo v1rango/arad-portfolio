@@ -126,7 +126,7 @@ export default function Header({
             <div className="relative w-10 h-10 flex-shrink-0">
               <div className="w-full h-full rounded-full p-0.5 border border-[var(--border)] group-hover:border-[var(--accent)] transition-colors overflow-hidden bg-transparent">
                 <Image
-                  src="/avatar.webp"
+                  src="/avatar-cobalt.webp"
                   alt=""
                   width={40}
                   height={40}

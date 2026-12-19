@@ -59,7 +59,7 @@ export default function Hero({ lang }: HeroProps) {
           <div className="relative w-24 h-24 sm:w-28 sm:h-28">
             <div className="w-full h-full rounded-full p-1 border border-[var(--border)] bg-[var(--bg-surface)] shadow-2xl overflow-hidden group">
               <Image
-                src="/avatar.webp"
+                src="/avatar-cobalt.webp"
                 alt={`${PERSONAL_DATA.nameEn} — Full-Stack Developer & Modern SEO Architect`}
                 width={112}
                 height={112}
