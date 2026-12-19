@@ -51,7 +51,7 @@ export default function WebAppServicePage() {
           <WebAppShowcaseClient />
         </main>
 
-        <Footer lang="fa" />
+        <Footer />
       </div>
     </>
   );

@@ -1,14 +1,16 @@
 "use client";
 
 import React from "react";
-import { FiZap, FiAlertTriangle, FiTrendingUp } from "react-icons/fi";
+import { FiZap } from "react-icons/fi";
+import { useThemeLanguage } from "@/context/ThemeLanguageContext";
 
 interface SpeedGaugeProps {
-  lang: "fa" | "en";
+  lang?: "fa" | "en";
 }
 
 export default function SpeedGauge({ lang }: SpeedGaugeProps) {
-  const isFa = lang === "fa";
+  const { lang: ctxLang } = useThemeLanguage();
+  const isFa = (lang || ctxLang || "en") === "fa";
 
   return (
     <div
@@ -78,7 +80,7 @@ export default function SpeedGauge({ lang }: SpeedGaugeProps) {
             <div>
               <div className="flex justify-between text-xs mb-1" style={{ color: "var(--text-secondary)" }}>
                 <span>{isFa ? "سرعت باز شدن کامل (LCP):" : "Load Time (LCP):"}</span>
-                <span className="font-mono font-bold text-emerald-400">۰.۸ ثانیه</span>
+                <span className="font-mono font-bold text-emerald-400">{isFa ? "۰.۸ ثانیه" : "0.8s"}</span>
               </div>
               <div className="w-full h-2 rounded-full bg-black/30 overflow-hidden">
                 <div className="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full w-[95%]" />
@@ -88,11 +90,11 @@ export default function SpeedGauge({ lang }: SpeedGaugeProps) {
             <div className="grid grid-cols-2 gap-2 pt-2 text-xs">
               <div className="p-2.5 rounded-xl border border-emerald-500/20 bg-emerald-500/5">
                 <span className="block text-[11px] text-[var(--text-muted)]">{isFa ? "نرخ پرش مشتری:" : "Bounce Rate:"}</span>
-                <span className="font-bold text-emerald-400 text-sm">کمتر از ۶٪</span>
+                <span className="font-bold text-emerald-400 text-sm">{isFa ? "کمتر از ۶٪" : "< 6%"}</span>
               </div>
               <div className="p-2.5 rounded-xl border border-emerald-500/20 bg-emerald-500/5">
                 <span className="block text-[11px] text-[var(--text-muted)]">{isFa ? "ایندکس هوش مصنوعی:" : "AI Readiness:"}</span>
-                <span className="font-bold text-emerald-400 text-sm">۱۰۰٪ آنی</span>
+                <span className="font-bold text-emerald-400 text-sm">{isFa ? "۱۰۰٪ آنی" : "100% Instant"}</span>
               </div>
             </div>
           </div>
@@ -121,7 +123,7 @@ export default function SpeedGauge({ lang }: SpeedGaugeProps) {
             <div>
               <div className="flex justify-between text-xs mb-1" style={{ color: "var(--text-secondary)" }}>
                 <span>{isFa ? "سرعت باز شدن کامل (LCP):" : "Load Time (LCP):"}</span>
-                <span className="font-mono font-bold text-rose-400">۹.۲ ثانیه</span>
+                <span className="font-mono font-bold text-rose-400">{isFa ? "۹.۲ ثانیه" : "9.2s"}</span>
               </div>
               <div className="w-full h-2 rounded-full bg-black/30 overflow-hidden">
                 <div className="h-full bg-gradient-to-r from-rose-500 to-amber-500 rounded-full w-[24%]" />
@@ -131,11 +133,11 @@ export default function SpeedGauge({ lang }: SpeedGaugeProps) {
             <div className="grid grid-cols-2 gap-2 pt-2 text-xs">
               <div className="p-2.5 rounded-xl border border-rose-500/20 bg-rose-500/5">
                 <span className="block text-[11px] text-[var(--text-muted)]">{isFa ? "نرخ پرش مشتری:" : "Bounce Rate:"}</span>
-                <span className="font-bold text-rose-400 text-sm">بیش از ۵۴٪</span>
+                <span className="font-bold text-rose-400 text-sm">{isFa ? "بیش از ۵۴٪" : "> 54%"}</span>
               </div>
               <div className="p-2.5 rounded-xl border border-rose-500/20 bg-rose-500/5">
                 <span className="block text-[11px] text-[var(--text-muted)]">{isFa ? "آسیب‌پذیری افزونه‌ها:" : "Plugin Vulnerabilities:"}</span>
-                <span className="font-bold text-rose-400 text-sm">ریسک مداوم</span>
+                <span className="font-bold text-rose-400 text-sm">{isFa ? "ریسک مداوم" : "Ongoing Risk"}</span>
               </div>
             </div>
           </div>

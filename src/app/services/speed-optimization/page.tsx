@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PersianContentShell from "@/components/PersianContentShell";
 import SpeedGauge from "@/components/demos/SpeedGauge";
 import { SITE_URL, PERSONAL_DATA } from "@/lib/constants";
 import Link from "next/link";
@@ -94,7 +95,7 @@ export default function SpeedOptimizationPage() {
       <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
         <Header />
 
-        <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-16">
+        <PersianContentShell className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-16">
                     <div className="flex items-center justify-between">
             <Link
               href="/"
@@ -228,9 +229,9 @@ export default function SpeedOptimizationPage() {
               </div>
             </div>
           </div>
-        </main>
+        </PersianContentShell>
 
-        <Footer lang="fa" />
+        <Footer />
       </div>
     </>
   );

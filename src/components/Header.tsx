@@ -281,7 +281,7 @@ export default function Header({
                 backgroundColor: "var(--bg-surface)",
                 color: "var(--text-primary)",
               }}
-              title={theme === "dark" ? "سوییچ به حالت روشن (Light Mode)" : "سوییچ به حالت تاریک (Dark Mode)"}
+              title={theme === "dark" ? (lang === "fa" ? "سوییچ به حالت روشن" : "Switch to light theme") : (lang === "fa" ? "سوییچ به حالت تاریک" : "Switch to dark theme")}
               aria-label={theme === "dark" ? (lang === "fa" ? "سوییچ به حالت روشن" : "Switch to light theme") : (lang === "fa" ? "سوییچ به حالت تاریک" : "Switch to dark theme")}
             >
               {theme === "dark" ? (

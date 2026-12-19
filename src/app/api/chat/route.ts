@@ -8,20 +8,20 @@ interface ChatMessage {
 
 export async function POST(req: NextRequest) {
   try {
+    const body = await req.json();
+    const { messages, lang } = body as { messages?: ChatMessage[]; lang?: "fa" | "en" };
+    const isFa = lang === "fa";
     const apiKey = process.env.GROQ_API_KEY;
     if (!apiKey) {
       return NextResponse.json(
-        { error: "کلید ارتباط با هوش مصنوعی تنظیم نشده است." },
+        { error: isFa ? "کلید ارتباط با هوش مصنوعی تنظیم نشده است." : "AI service key is not configured." },
         { status: 500 }
       );
     }
 
-    const body = await req.json();
-    const { messages } = body as { messages?: ChatMessage[] };
-
     if (!messages || !Array.isArray(messages) || messages.length === 0) {
       return NextResponse.json(
-        { error: "پیامی برای ارسال یافت نشد." },
+        { error: isFa ? "پیامی برای ارسال یافت نشد." : "No messages provided." },
         { status: 400 }
       );
     }
@@ -36,17 +36,20 @@ export async function POST(req: NextRequest) {
 
     if (sanitizedMessages.length === 0) {
       return NextResponse.json(
-        { error: "متن پیام خالی است." },
+        { error: isFa ? "متن پیام خالی است." : "Message content is empty." },
         { status: 400 }
       );
     }
 
     const model = process.env.GROQ_MODEL || "qwen/qwen3.8-27b";
+    const langHint = isFa
+      ? "\n\n[Active UI language: Persian (fa). Unless the user explicitly writes in English, respond in warm, natural Persian.]"
+      : "\n\n[Active UI language: English (en). Unless the user explicitly writes in Persian, respond in concise, friendly, professional English.]";
 
     const payload = {
       model,
       messages: [
-        { role: "system", content: CHATBOT_SYSTEM_PROMPT },
+        { role: "system", content: CHATBOT_SYSTEM_PROMPT + langHint },
         ...sanitizedMessages,
       ],
       temperature: 0.7,
@@ -66,14 +69,19 @@ export async function POST(req: NextRequest) {
     if (!groqResponse.ok) {
       const errText = await groqResponse.text();
       return NextResponse.json(
-        { error: "خطا در برقراری ارتباط با سرویس هوش مصنوعی", details: errText },
+        {
+          error: isFa
+            ? "خطا در برقراری ارتباط با سرویس هوش مصنوعی"
+            : "Failed to communicate with AI service",
+          details: errText,
+        },
         { status: groqResponse.status }
       );
     }
 
     if (!groqResponse.body) {
       return NextResponse.json(
-        { error: "پاسخی از سرور دریافت نشد." },
+        { error: isFa ? "پاسخی از سرور دریافت نشد." : "No response received from AI service." },
         { status: 500 }
       );
     }

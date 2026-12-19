@@ -21,6 +21,7 @@ export default function Footer({ lang }: FooterProps) {
 
   return (
     <footer
+      dir={isFa ? "rtl" : "ltr"}
       className="relative border-t pt-16 pb-8 px-4 sm:px-6 lg:px-8 overflow-hidden transition-colors duration-300"
       style={{
         backgroundColor: "var(--bg-primary)",
@@ -222,7 +223,9 @@ export default function Footer({ lang }: FooterProps) {
       
       <div className="max-w-6xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs" style={{ color: "var(--text-secondary)" }}>
         <p>
-          © {currentYear} {PERSONAL_DATA.nameEn}. All rights reserved. Designed & Built with Next.js 16.
+          {isFa
+            ? `© ${currentYear} ${PERSONAL_DATA.nameFa}. تمامی حقوق محفوظ است. طراحی و توسعه با Next.js 16.`
+            : `© ${currentYear} ${PERSONAL_DATA.nameEn}. All rights reserved. Designed & Built with Next.js 16.`}
         </p>
 
         <button

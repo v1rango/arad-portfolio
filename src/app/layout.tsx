@@ -43,14 +43,24 @@ export default function RootLayout({
                   var isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
                   document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
                 }
-                var l = localStorage.getItem('portfolio-lang');
-                if (l === 'fa' || l === 'en') {
-                  document.documentElement.setAttribute('lang', l);
-                  document.documentElement.setAttribute('dir', l === 'fa' ? 'rtl' : 'ltr');
+                var l = null;
+                var ql = new URLSearchParams(window.location.search).get('lang');
+                if (ql === 'fa' || ql === 'en') {
+                  l = ql;
+                  localStorage.setItem('portfolio-lang', ql);
+                  document.cookie = 'portfolio-lang=' + ql + '; path=/; max-age=31536000; SameSite=Lax';
                 } else {
-                  document.documentElement.setAttribute('lang', 'en');
-                  document.documentElement.setAttribute('dir', 'ltr');
+                  var saved = localStorage.getItem('portfolio-lang');
+                  if (saved === 'fa' || saved === 'en') {
+                    l = saved;
+                  } else if (navigator.language && navigator.language.toLowerCase().indexOf('fa') === 0) {
+                    l = 'fa';
+                  } else {
+                    l = 'en';
+                  }
                 }
+                document.documentElement.setAttribute('lang', l);
+                document.documentElement.setAttribute('dir', l === 'fa' ? 'rtl' : 'ltr');
               } catch(e) {}
             `,
           }}

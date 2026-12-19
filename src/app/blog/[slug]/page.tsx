@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PersianContentShell from "@/components/PersianContentShell";
 import { SITE_URL, PERSONAL_DATA } from "@/lib/constants";
 import { BLOG_POSTS } from "@/lib/blog-data";
 import {
@@ -121,7 +122,7 @@ export default async function BlogPostPage({ params }: Props) {
       <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
         <Header />
 
-        <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-12">
+        <PersianContentShell className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-12">
                     <nav className="flex items-center gap-2 text-xs text-[var(--text-muted)] flex-wrap">
             <Link href="/" className="hover:text-emerald-400 transition-colors">
               خانه
@@ -272,9 +273,9 @@ export default async function BlogPostPage({ params }: Props) {
               </Link>
             </div>
           </div>
-        </main>
+        </PersianContentShell>
 
-        <Footer lang="fa" />
+        <Footer />
       </div>
     </>
   );

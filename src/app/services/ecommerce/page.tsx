@@ -51,7 +51,7 @@ export default function EcommerceServicePage() {
           <EcommerceShowcaseClient />
         </main>
 
-        <Footer lang="fa" />
+        <Footer />
       </div>
     </>
   );

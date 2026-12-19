@@ -67,7 +67,7 @@ export default function CorporateServicePage() {
           <CorporateShowcaseClient />
         </main>
 
-        <Footer lang="fa" />
+        <Footer />
       </div>
     </>
   );

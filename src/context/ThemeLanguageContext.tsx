@@ -22,19 +22,28 @@ export function ThemeLanguageProvider({ children }: { children: React.ReactNode 
 
   useEffect(() => {
     try {
-      // 1. Language: Default to "en" unless user previously stored a choice
+      const params = new URLSearchParams(window.location.search);
+      const queryLang = params.get("lang");
       const savedLang = localStorage.getItem("portfolio-lang") as Language | null;
-      if (savedLang === "fa" || savedLang === "en") {
-        setLangState(savedLang);
-        document.documentElement.setAttribute("lang", savedLang);
-        document.documentElement.setAttribute("dir", savedLang === "fa" ? "rtl" : "ltr");
-      } else {
-        setLangState("en");
-        document.documentElement.setAttribute("lang", "en");
-        document.documentElement.setAttribute("dir", "ltr");
+      const browserIsFa =
+        typeof navigator !== "undefined" &&
+        navigator.language?.toLowerCase().startsWith("fa");
+
+      let resolvedLang: Language = "en";
+      if (queryLang === "fa" || queryLang === "en") {
+        resolvedLang = queryLang;
+        localStorage.setItem("portfolio-lang", queryLang);
+        document.cookie = `portfolio-lang=${queryLang}; path=/; max-age=31536000; SameSite=Lax`;
+      } else if (savedLang === "fa" || savedLang === "en") {
+        resolvedLang = savedLang;
+      } else if (browserIsFa) {
+        resolvedLang = "fa";
       }
 
-      // 2. Theme: Follow device preference (prefers-color-scheme) by default
+      setLangState(resolvedLang);
+      document.documentElement.setAttribute("lang", resolvedLang);
+      document.documentElement.setAttribute("dir", resolvedLang === "fa" ? "rtl" : "ltr");
+
       const savedTheme = localStorage.getItem("portfolio-theme") as Theme | null;
       if (savedTheme === "light" || savedTheme === "dark") {
         setThemeState(savedTheme);
@@ -83,6 +92,7 @@ export function ThemeLanguageProvider({ children }: { children: React.ReactNode 
     setLangState(newLang);
     try {
       localStorage.setItem("portfolio-lang", newLang);
+      document.cookie = `portfolio-lang=${newLang}; path=/; max-age=31536000; SameSite=Lax`;
     } catch {}
     document.documentElement.setAttribute("lang", newLang);
     document.documentElement.setAttribute("dir", newLang === "fa" ? "rtl" : "ltr");

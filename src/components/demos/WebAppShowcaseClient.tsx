@@ -384,7 +384,7 @@ export default function WebAppShowcaseClient() {
                   <FiSearch className="text-gray-400 w-4 h-4" />
                   <input
                     type="text"
-                    placeholder="جستجوی آنی در تراکنش‌ها..."
+                    placeholder={isFa ? "جستجوی آنی در تراکنش‌ها..." : "Instant search in transactions..."}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="bg-transparent text-white focus:outline-none w-full placeholder-gray-500 text-xs"
