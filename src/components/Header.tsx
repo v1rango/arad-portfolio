@@ -72,7 +72,7 @@ export default function Header({
       }
     };
     const handleResize = () => {
-      if (window.innerWidth >= 768) {
+      if (window.innerWidth >= 1024) {
         setIsOpen(false);
       }
     };
@@ -100,11 +100,10 @@ export default function Header({
   const navLinks = [
     { href: "/", labelFa: "خانه", labelEn: "Home" },
     { href: "/services", labelFa: "خدمات", labelEn: "Services" },
-    { href: "/case-studies", labelFa: "پروژه‌ها", labelEn: "Case Studies" },
-    { href: "/about", labelFa: "درباره و روش کار", labelEn: "About" },
-    { href: "/estimator", labelFa: "برآورد هزینه", labelEn: "Estimator" },
+    { href: "/case-studies", labelFa: "پروژه‌ها", labelEn: "Projects" },
+    { href: "/about", labelFa: "درباره", labelEn: "About" },
+    { href: "/estimator", labelFa: "برآورد", labelEn: "Estimator" },
     { href: "/blog", labelFa: "وبلاگ", labelEn: "Blog" },
-    { href: "/contact", labelFa: "تماس", labelEn: "Contact" },
   ];
 
   return (
@@ -118,11 +117,11 @@ export default function Header({
           borderColor: "var(--border)",
         }}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
           
                     <Link
             href="/"
-            className="flex items-center gap-3 group"
+            className="flex items-center gap-2.5 group shrink-0 whitespace-nowrap"
           >
             <div className="relative w-10 h-10 flex-shrink-0">
               <div className="w-full h-full rounded-full p-0.5 border border-[var(--border)] group-hover:border-[var(--accent)] transition-colors overflow-hidden bg-transparent">
@@ -138,39 +137,39 @@ export default function Header({
               </div>
               <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-[var(--bg-surface)]"></span>
             </div>
-            <div className="flex flex-col text-right rtl:text-right ltr:text-left">
-              <span className="text-lg sm:text-xl font-black tracking-tight" style={{ color: "var(--text-primary)" }}>
+            <div className="flex flex-col text-start whitespace-nowrap">
+              <span className="text-base xl:text-lg font-black tracking-tight leading-tight" style={{ color: "var(--text-primary)" }}>
                 {lang === "fa" ? PERSONAL_DATA.nameFa : PERSONAL_DATA.nameEn}
               </span>
-              <span className="text-[11px] font-medium" style={{ color: "var(--accent)" }}>
+              <span className="text-[11px] font-medium leading-tight" style={{ color: "var(--accent)" }}>
                 {lang === "fa" ? "توسعه‌دهنده وب & سئو نوین" : "Full-Stack & Modern SEO"}
               </span>
             </div>
           </Link>
 
-                    <nav className="hidden md:flex items-center gap-6">
+                    <nav className="hidden lg:flex items-center gap-4 xl:gap-5">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 prefetch={false}
-                className="text-sm font-medium transition-colors hover:text-[var(--accent)]"
+                className="text-[13px] font-medium transition-colors hover:text-[var(--accent)] whitespace-nowrap"
                 style={{ color: "var(--text-secondary)" }}
               >
                 {lang === "fa" ? link.labelFa : link.labelEn}
               </Link>
             ))}
 
-                        <div className="relative" ref={dropdownRef}>
+                        <div className="relative shrink-0" ref={dropdownRef}>
               <button
                 onClick={() => setIsDemosOpen((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg-surface)] text-[var(--text-primary)] text-xs font-bold hover:border-[var(--text-secondary)] active:scale-95 transition-all select-none cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg-surface)] text-[var(--text-primary)] text-xs font-bold hover:border-[var(--text-secondary)] active:scale-95 transition-all select-none cursor-pointer whitespace-nowrap"
                 aria-expanded={isDemosOpen}
               >
-                <span className="w-2 h-2 rounded-full bg-[var(--text-primary)] animate-pulse" />
-                <span>{lang === "fa" ? "خدمات و دموهای زنده" : "Live Demos & Services"}</span>
+                <span className="w-2 h-2 rounded-full bg-[var(--text-primary)] animate-pulse shrink-0" />
+                <span>{lang === "fa" ? "دموهای زنده" : "Live Demos"}</span>
                 <FiChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  className={`w-3.5 h-3.5 transition-transform duration-200 shrink-0 ${
                     isDemosOpen ? "rotate-180 text-[var(--text-primary)]" : "text-[var(--text-secondary)]"
                   }`}
                 />
@@ -188,7 +187,7 @@ export default function Header({
                     href="/services/corporate"
                     prefetch={false}
                     onClick={() => setIsDemosOpen(false)}
-                    className="block p-2.5 rounded-xl hover:bg-[var(--bg-elevated)] transition-colors text-right"
+                    className="block p-2.5 rounded-xl hover:bg-[var(--bg-elevated)] transition-colors text-start"
                   >
                     <span className="block text-xs font-bold text-[var(--text-primary)]">
                       {lang === "fa" ? "سایت شرکتی & کلینیک" : "Corporate & Clinic"}
@@ -202,7 +201,7 @@ export default function Header({
                     href="/services/ecommerce"
                     prefetch={false}
                     onClick={() => setIsDemosOpen(false)}
-                    className="block p-2.5 rounded-xl hover:bg-[var(--bg-elevated)] transition-colors text-right"
+                    className="block p-2.5 rounded-xl hover:bg-[var(--bg-elevated)] transition-colors text-start"
                   >
                     <span className="block text-xs font-bold text-[var(--text-primary)]">
                       {lang === "fa" ? "فروشگاه آنلاین پرسرعت" : "Headless E-Commerce"}
@@ -216,7 +215,7 @@ export default function Header({
                     href="/services/web-app"
                     prefetch={false}
                     onClick={() => setIsDemosOpen(false)}
-                    className="block p-2.5 rounded-xl hover:bg-[var(--bg-elevated)] transition-colors text-right"
+                    className="block p-2.5 rounded-xl hover:bg-[var(--bg-elevated)] transition-colors text-start"
                   >
                     <span className="block text-xs font-bold text-[var(--text-primary)]">
                       {lang === "fa" ? "وب‌اپلیکیشن & داشبورد" : "Web App & Dashboard"}
@@ -230,7 +229,7 @@ export default function Header({
                     href="/services/speed-optimization"
                     prefetch={false}
                     onClick={() => setIsDemosOpen(false)}
-                    className="block p-2.5 rounded-xl hover:bg-[var(--bg-elevated)] transition-colors text-right"
+                    className="block p-2.5 rounded-xl hover:bg-[var(--bg-elevated)] transition-colors text-start"
                   >
                     <span className="block text-xs font-bold text-emerald-400">
                       {lang === "fa" ? "افزایش سرعت سایت (PageSpeed 100)" : "Speed Optimization (100)"}
@@ -244,7 +243,7 @@ export default function Header({
                     href="/services/telegram-bots-ai"
                     prefetch={false}
                     onClick={() => setIsDemosOpen(false)}
-                    className="block p-2.5 rounded-xl hover:bg-[var(--bg-elevated)] transition-colors text-right"
+                    className="block p-2.5 rounded-xl hover:bg-[var(--bg-elevated)] transition-colors text-start"
                   >
                     <span className="block text-xs font-bold text-[var(--text-primary)]">
                       {lang === "fa" ? "ربات تلگرام & اتوماسیون AI" : "Telegram Bot & AI Automation"}
@@ -258,7 +257,7 @@ export default function Header({
                     href="/services/mobile-apps"
                     prefetch={false}
                     onClick={() => setIsDemosOpen(false)}
-                    className="block p-2.5 rounded-xl hover:bg-[var(--bg-elevated)] transition-colors text-right"
+                    className="block p-2.5 rounded-xl hover:bg-[var(--bg-elevated)] transition-colors text-start"
                   >
                     <span className="block text-xs font-bold text-[var(--text-primary)]">
                       {lang === "fa" ? "اپلیکیشن موبایل (اندروید/iOS)" : "Mobile Apps (Android/iOS)"}
@@ -272,10 +271,10 @@ export default function Header({
             </div>
           </nav>
 
-                    <div className="hidden md:flex items-center gap-3">
+                    <div className="hidden lg:flex items-center gap-2 shrink-0">
             <button
               onClick={handleToggleTheme}
-              className="p-2.5 rounded-xl border transition-all hover:border-[var(--accent)] hover:scale-105 active:scale-95 flex items-center justify-center cursor-pointer"
+              className="p-2 rounded-xl border transition-all hover:border-[var(--accent)] hover:scale-105 active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
               style={{
                 borderColor: "var(--border)",
                 backgroundColor: "var(--bg-surface)",
@@ -293,7 +292,7 @@ export default function Header({
 
             <button
               onClick={handleToggleLang}
-              className="px-3 py-1.5 text-xs font-semibold rounded-xl border transition-all hover:border-[var(--accent)] hover:scale-105 active:scale-95 cursor-pointer font-mono"
+              className="px-2.5 py-1.5 text-xs font-semibold rounded-xl border transition-all hover:border-[var(--accent)] hover:scale-105 active:scale-95 cursor-pointer font-mono whitespace-nowrap shrink-0"
               style={{
                 borderColor: "var(--border)",
                 backgroundColor: "var(--bg-surface)",
@@ -309,7 +308,7 @@ export default function Header({
               download="Arad-Vafaee-Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-xl border transition-all hover:scale-105 active:scale-95 cursor-pointer font-mono"
+              className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-xl border transition-all hover:scale-105 active:scale-95 cursor-pointer font-mono whitespace-nowrap shrink-0"
               style={{
                 borderColor: "rgba(16, 185, 129, 0.4)",
                 backgroundColor: "rgba(16, 185, 129, 0.08)",
@@ -317,13 +316,13 @@ export default function Header({
               }}
               title={lang === "fa" ? "دانلود نسخه رسمی PDF رزومه آراد وفایی" : "Download Official PDF Resume"}
             >
-              <FiDownload className="w-3.5 h-3.5" />
+              <FiDownload className="w-3.5 h-3.5 shrink-0" />
               <span>{lang === "fa" ? "رزومه PDF" : "Resume"}</span>
             </a>
 
             <Link
               href="/contact"
-              className="px-4 py-2 text-sm font-bold rounded-xl transition-all shadow-md hover:scale-[1.02] active:scale-95"
+              className="px-4 py-2 text-xs font-bold rounded-xl transition-all shadow-md hover:scale-[1.02] active:scale-95 whitespace-nowrap shrink-0"
               style={{
                 backgroundColor: "var(--accent)",
                 color: "var(--accent-contrast)",
@@ -333,7 +332,7 @@ export default function Header({
             </Link>
           </div>
 
-          <div className="flex md:hidden items-center gap-2">
+          <div className="flex lg:hidden items-center gap-2 shrink-0">
             <button
               onClick={handleToggleTheme}
               className="p-2.5 rounded-xl border cursor-pointer active:scale-90 transition-transform"
@@ -371,7 +370,11 @@ export default function Header({
                 backgroundColor: "var(--bg-surface)",
                 color: "var(--text-primary)",
               }}
-              aria-label={isOpen ? "بستن منو" : "باز کردن منو"}
+              aria-label={
+                isOpen
+                  ? lang === "fa" ? "بستن منو" : "Close menu"
+                  : lang === "fa" ? "باز کردن منو" : "Open menu"
+              }
               aria-expanded={isOpen}
               aria-controls="mobile-menu"
             >
@@ -383,7 +386,7 @@ export default function Header({
 
             {isOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-md md:hidden animate-in fade-in duration-200"
+          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-md lg:hidden animate-in fade-in duration-200"
           onClick={() => setIsOpen(false)}
           aria-hidden="true"
         />
@@ -392,7 +395,7 @@ export default function Header({
       <div
         id="mobile-menu"
         aria-hidden={!isOpen}
-        className={`md:hidden fixed inset-x-0 top-20 z-50 border-b shadow-2xl transition-all duration-300 ease-out ${
+        className={`lg:hidden fixed inset-x-0 top-20 z-50 border-b shadow-2xl transition-all duration-300 ease-out ${
           isOpen
             ? "opacity-100 translate-y-0 visible"
             : "opacity-0 -translate-y-4 invisible pointer-events-none"
