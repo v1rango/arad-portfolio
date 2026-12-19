@@ -519,3 +519,109 @@
   color: var(--text-secondary);
   text-transform: uppercase;
 }
+
+/* Luxury Obsidian AI Thinking Indicator */
+@keyframes thinking-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes thinking-star-breathe {
+  0%, 100% {
+    transform: rotate(0deg) scale(0.92);
+    opacity: 0.72;
+  }
+  50% {
+    transform: rotate(45deg) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes thinking-core-pulse {
+  0%, 100% {
+    transform: scale(0.75);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes thinking-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.thinking-orbit-outer {
+  transform-origin: center;
+  animation: thinking-orbit-spin 2.6s linear infinite;
+}
+
+.thinking-orbit-inner {
+  transform-origin: center;
+  animation: thinking-star-breathe 2.4s ease-in-out infinite;
+}
+
+.thinking-core-pulse {
+  transform-origin: center;
+  animation: thinking-core-pulse 1.6s ease-in-out infinite;
+}
+
+.thinking-shimmer {
+  background: linear-gradient(
+    110deg,
+    #71717a 0%,
+    #a1a1aa 35%,
+    #fafafa 50%,
+    #a1a1aa 65%,
+    #71717a 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: thinking-shimmer 2.2s linear infinite;
+}
+
+@keyframes thinking-caret-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.thinking-caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.95em;
+  margin-inline-start: 3px;
+  vertical-align: -0.14em;
+  border-radius: 9999px;
+  background: #fafafa;
+  animation: thinking-caret-blink 0.95s steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thinking-orbit-outer,
+  .thinking-orbit-inner,
+  .thinking-core-pulse,
+  .thinking-shimmer,
+  .thinking-caret {
+    animation: none;
+  }
+  .thinking-shimmer {
+    color: #d4d4d8;
+    background: none;
+  }
+}

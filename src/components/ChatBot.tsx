@@ -65,6 +65,76 @@ function renderFormattedContent(content: string) {
   });
 }
 
+function ThinkingIndicator({ isFa }: { isFa: boolean }) {
+  return (
+    <div
+      className="flex items-center gap-2.5"
+      role="status"
+      aria-live="polite"
+      aria-label={isFa ? "در حال فکر کردن" : "Thinking"}
+    >
+      <span className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#09090b] border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_2px_10px_rgba(0,0,0,0.65)]">
+        <svg
+          viewBox="0 0 28 28"
+          className="h-6 w-6"
+          fill="none"
+          aria-hidden="true"
+        >
+          <circle
+            cx="14"
+            cy="14"
+            r="11.5"
+            stroke="rgba(255,255,255,0.10)"
+            strokeWidth="1"
+          />
+          <g className="thinking-orbit-outer">
+            <circle
+              cx="14"
+              cy="14"
+              r="11.5"
+              stroke="url(#obsidian-arc)"
+              strokeWidth="1.25"
+              strokeLinecap="round"
+              strokeDasharray="18 54"
+            />
+          </g>
+          <g className="thinking-orbit-inner">
+            <path
+              d="M14 7.2L15.65 12.35L20.8 14L15.65 15.65L14 20.8L12.35 15.65L7.2 14L12.35 12.35L14 7.2Z"
+              fill="#fafafa"
+              fillOpacity="0.92"
+            />
+          </g>
+          <circle
+            cx="14"
+            cy="14"
+            r="1.45"
+            fill="#09090b"
+            className="thinking-core-pulse"
+          />
+          <defs>
+            <linearGradient
+              id="obsidian-arc"
+              x1="2"
+              y1="2"
+              x2="26"
+              y2="26"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0%" stopColor="#fafafa" stopOpacity="1" />
+              <stop offset="65%" stopColor="#a1a1aa" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="#27272a" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </span>
+      <span className="thinking-shimmer text-xs font-medium tracking-wide select-none">
+        {isFa ? "در حال تحلیل و نگارش..." : "Thinking..."}
+      </span>
+    </div>
+  );
+}
+
 export default function ChatBot() {
   const { lang } = useThemeLanguage();
   const isFa = lang === "fa";
@@ -302,40 +372,41 @@ export default function ChatBot() {
           </header>
 
           <div className="flex-1 overflow-y-auto p-4 space-y-4">
-            {messages.map((m) => (
-              <div
-                key={m.id}
-                className={`flex flex-col ${
-                  m.role === "user" ? (isFa ? "items-start" : "items-end") : (isFa ? "items-end" : "items-start")
-                }`}
-              >
+            {messages.map((m, idx) => {
+              const isLast = idx === messages.length - 1;
+              const isStreamingThis = isLoading && isLast && m.role === "assistant";
+              const isWaitingFirstToken = isStreamingThis && !m.content;
+
+              return (
                 <div
-                  className={`max-w-[88%] text-[13px] leading-relaxed rounded-2xl px-4 py-3 whitespace-pre-line ${
-                    m.role === "user"
-                      ? "bg-white text-zinc-950 font-medium rounded-br-xs shadow-md"
-                      : "bg-white/[0.06] border border-white/10 text-zinc-100 rounded-bl-xs shadow-sm"
+                  key={m.id}
+                  className={`flex flex-col ${
+                    m.role === "user" ? (isFa ? "items-start" : "items-end") : (isFa ? "items-end" : "items-start")
                   }`}
                 >
-                  {renderFormattedContent(m.content)}
+                  <div
+                    className={`max-w-[88%] text-[13px] leading-relaxed rounded-2xl px-4 py-3 whitespace-pre-line ${
+                      m.role === "user"
+                        ? "bg-white text-zinc-950 font-medium rounded-br-xs shadow-md"
+                        : isWaitingFirstToken
+                        ? "bg-[#09090b]/90 border border-white/12 text-zinc-100 rounded-bl-xs shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_24px_rgba(0,0,0,0.45)]"
+                        : "bg-white/[0.06] border border-white/10 text-zinc-100 rounded-bl-xs shadow-sm"
+                    }`}
+                  >
+                    {isWaitingFirstToken ? (
+                      <ThinkingIndicator isFa={isFa} />
+                    ) : (
+                      <>
+                        {renderFormattedContent(m.content)}
+                        {isStreamingThis && (
+                          <span className="thinking-caret" aria-hidden="true" />
+                        )}
+                      </>
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))}
-
-            {isLoading && (
-              <div className={`flex ${isFa ? "items-end justify-end" : "items-start justify-start"}`}>
-                <div className="bg-white/[0.05] border border-white/10 rounded-2xl px-4 py-3 flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-white animate-bounce" />
-                  <span
-                    className="w-2 h-2 rounded-full bg-white animate-bounce"
-                    style={{ animationDelay: "0.15s" }}
-                  />
-                  <span
-                    className="w-2 h-2 rounded-full bg-white animate-bounce"
-                    style={{ animationDelay: "0.3s" }}
-                  />
-                </div>
-              </div>
-            )}
+              );
+            })}
 
             <div ref={messagesEndRef} />
           </div>
