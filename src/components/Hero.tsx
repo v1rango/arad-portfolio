@@ -47,7 +47,10 @@ export default function Hero({ lang }: HeroProps) {
   return (
     <section id="hero" className="relative pt-12 sm:pt-16 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
       {/* Dynamic Ambient Glow Behind Hero */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] sm:w-[850px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.06),transparent_70%)] blur-[120px] rounded-full pointer-events-none animate-ambient-glow -z-10" />
+      <div
+        className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] sm:w-[850px] h-[400px] blur-[120px] rounded-full pointer-events-none animate-ambient-glow -z-10"
+        style={{ background: "radial-gradient(ellipse at center, var(--pop-soft), transparent 70%)" }}
+      />
 
       <div className="max-w-5xl mx-auto flex flex-col items-center text-center z-10">
         
@@ -66,7 +69,7 @@ export default function Hero({ lang }: HeroProps) {
               />
             </div>
             <span 
-              className="absolute bottom-1 right-1 sm:bottom-1.5 sm:right-1.5 w-4 h-4 rounded-full bg-emerald-500 border-2 border-[var(--bg-primary)] shadow-sm animate-pulse" 
+              className="absolute bottom-1 right-1 sm:bottom-1.5 sm:right-1.5 w-4 h-4 rounded-full bg-[var(--pop)] border-2 border-[var(--bg-primary)] shadow-sm animate-pulse" 
               title={isFa ? "در دسترس برای پروژه" : "Available for projects"}
             />
           </div>
@@ -75,8 +78,8 @@ export default function Hero({ lang }: HeroProps) {
         {/* Status Pill Badge */}
         <div className="telemetry-pill mb-6 animate-fade-in-up [animation-duration:600ms]">
           <span className="flex h-2 w-2 relative">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-60"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--pop)] opacity-60"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--pop)]"></span>
           </span>
           <span className="text-[var(--text-primary)] font-bold tracking-tight">
             {isFa ? "معمار وب مدرن & اتوماسیون هوش مصنوعی" : "MODERN WEB ARCHITECT & AI SPECIALIST"}
@@ -148,10 +151,15 @@ export default function Hero({ lang }: HeroProps) {
             download="Arad-Vafaee-Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="tactile-btn w-full sm:w-auto px-5 py-3.5 font-bold text-sm flex items-center justify-center gap-2 border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 hover:border-emerald-500/50 transition-all cursor-pointer"
+            className="tactile-btn w-full sm:w-auto px-5 py-3.5 font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
+            style={{
+              borderColor: "var(--pop-border)",
+              backgroundColor: "var(--pop-soft)",
+              color: "var(--pop)",
+            }}
             title={isFa ? "دانلود نسخه رسمی PDF رزومه آراد وفایی" : "Download Official PDF Resume"}
           >
-            <FiDownload className="w-4 h-4 text-emerald-400" />
+            <FiDownload className="w-4 h-4" />
             <span>{isFa ? "دانلود رزومه (PDF)" : "Download CV"}</span>
           </a>
 
@@ -179,7 +187,7 @@ export default function Hero({ lang }: HeroProps) {
               key={i}
               className="architectural-card p-4 sm:p-5 flex flex-col items-center justify-center text-center group"
             >
-              <span className="cad-corner-tl" aria-hidden="true">+</span>
+              <span className="cad-corner-tl text-[var(--pop)]" aria-hidden="true">+</span>
               <span className="cad-corner-tr" aria-hidden="true">{`0${i + 1}`}</span>
               <CountUpNumber
                 value={metric.value}
@@ -215,7 +223,7 @@ export default function Hero({ lang }: HeroProps) {
         <div className="animate-marquee flex items-center gap-8 text-[11px] font-mono tracking-wider text-[var(--text-secondary)] whitespace-nowrap">
           {[...marqueeItems, ...marqueeItems].map((item, idx) => (
             <div key={idx} className="flex items-center gap-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--text-primary)] opacity-70" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--pop)] opacity-90" />
               <span className="hover:text-[var(--text-primary)] transition-colors">{item}</span>
             </div>
           ))}

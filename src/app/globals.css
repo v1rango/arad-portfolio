@@ -27,6 +27,10 @@
     --accent-amber: #f4f4f5;
     --bg-grid-color: rgba(255, 255, 255, 0.03);
     --bg-glow-color: rgba(255, 255, 255, 0.05);
+    --pop: #4d7cff;
+    --pop-soft: rgba(77, 124, 255, 0.13);
+    --pop-border: rgba(77, 124, 255, 0.45);
+    --pop-contrast: #ffffff;
   }
 
   [data-theme="light"] {
@@ -46,6 +50,10 @@
     --accent-amber: #18181b;
     --bg-grid-color: rgba(0, 0, 0, 0.03);
     --bg-glow-color: rgba(0, 0, 0, 0.03);
+    --pop: #1d4ed8;
+    --pop-soft: rgba(29, 78, 216, 0.10);
+    --pop-border: rgba(29, 78, 216, 0.35);
+    --pop-contrast: #ffffff;
   }
 
   html {
@@ -71,6 +79,11 @@
 
   p {
     text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--pop);
+    color: var(--pop-contrast);
   }
 }
 
@@ -260,14 +273,14 @@
   left: -50%;
   width: 200%;
   height: 200%;
-  background: conic-gradient(transparent, transparent 65%, rgba(255, 255, 255, 0.4) 82%, #ffffff 92%, rgba(255, 255, 255, 0.7) 98%, transparent 100%);
+  background: conic-gradient(transparent, transparent 65%, var(--pop-soft) 82%, var(--pop) 92%, var(--pop-border) 98%, transparent 100%);
   animation: rotateBeam 4s linear infinite;
   z-index: -2;
   will-change: transform;
 }
 
 [data-theme="light"] .btn-border-beam::before {
-  background: conic-gradient(transparent, transparent 65%, rgba(0, 0, 0, 0.2) 82%, #09090b 92%, rgba(0, 0, 0, 0.4) 98%, transparent 100%);
+  background: conic-gradient(transparent, transparent 65%, var(--pop-soft) 82%, var(--pop) 92%, var(--pop-border) 98%, transparent 100%);
 }
 
 .btn-border-beam::after {
@@ -413,8 +426,8 @@
 @media (hover: hover) {
   .architectural-card:hover {
     transform: translateY(-3px);
-    border-color: var(--border-hover);
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.22), 0 25px 50px -12px rgba(0, 0, 0, 0.65), 0 0 20px -2px var(--accent-subtle);
+    border-color: var(--pop-border);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.22), 0 25px 50px -12px rgba(0, 0, 0, 0.65), 0 0 24px -6px var(--pop-soft);
   }
 }
 
@@ -426,7 +439,8 @@
   font-family: monospace;
   font-size: 10px;
   line-height: 1;
-  color: var(--text-secondary);
+  color: var(--pop);
+  opacity: 0.85;
   pointer-events: none;
   user-select: none;
 }

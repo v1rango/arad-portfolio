@@ -68,7 +68,7 @@ export default function PortfolioContainer() {
               <span className="cad-corner-tr font-mono" aria-hidden="true">DISPATCH//Q1</span>
 
               <div className="telemetry-pill mx-auto mb-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-[var(--pop)] animate-pulse" />
                 <span>{isFa ? "آماده پذیرش و مهندسی پروژه" : "SYSTEM_READY // INITIATE_PROJECT"}</span>
               </div>
 

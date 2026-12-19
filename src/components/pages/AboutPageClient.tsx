@@ -73,17 +73,27 @@ export default function AboutPageClient() {
       </section>
 
       {/* Official CV & Resume Download Card */}
-      <section className="architectural-card p-6 sm:p-8 rounded-2xl relative border border-emerald-500/30 bg-[var(--bg-surface)] flex flex-col md:flex-row items-center justify-between gap-6">
+      <section
+        className="architectural-card p-6 sm:p-8 rounded-2xl relative border bg-[var(--bg-surface)] flex flex-col md:flex-row items-center justify-between gap-6"
+        style={{ borderColor: "var(--pop-border)" }}
+      >
         <div className="cad-corner-tl" />
-        <div className="cad-corner-tr font-mono text-[10px] text-emerald-400">RESUME // VERIFIED_DOCUMENT</div>
+        <div className="cad-corner-tr font-mono text-[10px]" style={{ color: "var(--pop)" }}>RESUME // VERIFIED_DOCUMENT</div>
 
         <div className="space-y-2 text-right rtl:text-right ltr:text-left">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[var(--pop)] animate-pulse" />
             <h2 className="text-base sm:text-lg font-black text-[var(--text-primary)]">
               {isFa ? "دریافت رزومه رسمی آراد وفایی (نسخه PDF دو صفحه‌ای)" : "Official Resume — Arad Vafaee (2-Page Executive PDF)"}
             </h2>
-            <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+            <span
+              className="text-[11px] font-mono px-2 py-0.5 rounded-md border"
+              style={{
+                backgroundColor: "var(--pop-soft)",
+                borderColor: "var(--pop-border)",
+                color: "var(--pop)",
+              }}
+            >
               v2.6
             </span>
           </div>
@@ -104,7 +114,7 @@ export default function AboutPageClient() {
           download="Arad-Vafaee-Resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          className="tactile-btn btn-border-beam w-full md:w-auto px-7 py-3.5 rounded-xl font-bold text-xs bg-emerald-500 text-black hover:bg-emerald-400 transition-all flex items-center justify-center gap-2.5 shadow-lg active:scale-95 flex-shrink-0 cursor-pointer"
+          className="tactile-btn btn-border-beam w-full md:w-auto px-7 py-3.5 rounded-xl font-bold text-xs text-[var(--pop)] transition-all flex items-center justify-center gap-2.5 shadow-lg active:scale-95 flex-shrink-0 cursor-pointer"
         >
           <FiDownload className="w-4 h-4" />
           <span>{isFa ? "دانلود نسخه رسمی رزومه (PDF)" : "Download PDF Resume"}</span>

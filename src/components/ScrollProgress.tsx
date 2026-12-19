@@ -48,10 +48,14 @@ export default function ScrollProgress() {
       aria-hidden="true"
     >
       <div
-        className={`h-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.7)] ${
+        className={`h-full ${
           useJsFallback ? "transition-all duration-75 ease-out" : "css-scroll-progress w-full"
         }`}
-        style={useJsFallback ? { width: `${scrollProgress}%` } : undefined}
+        style={{
+          backgroundColor: "var(--pop)",
+          boxShadow: "0 0 12px var(--pop-border)",
+          ...(useJsFallback ? { width: `${scrollProgress}%` } : {}),
+        }}
       />
     </div>
   );

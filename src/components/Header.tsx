@@ -135,7 +135,7 @@ export default function Header({
                   className="w-full h-full object-contain rounded-full group-hover:scale-105 transition-transform"
                 />
               </div>
-              <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-[var(--bg-surface)]"></span>
+              <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[var(--pop)] ring-2 ring-[var(--bg-surface)]"></span>
             </div>
             <div className="flex flex-col text-start whitespace-nowrap">
               <span className="text-base xl:text-lg font-black tracking-tight leading-tight" style={{ color: "var(--text-primary)" }}>
@@ -166,7 +166,7 @@ export default function Header({
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg-surface)] text-[var(--text-primary)] text-xs font-bold hover:border-[var(--text-secondary)] active:scale-95 transition-all select-none cursor-pointer whitespace-nowrap"
                 aria-expanded={isDemosOpen}
               >
-                <span className="w-2 h-2 rounded-full bg-[var(--text-primary)] animate-pulse shrink-0" />
+                <span className="w-2 h-2 rounded-full bg-[var(--pop)] animate-pulse shrink-0" />
                 <span>{lang === "fa" ? "دموهای زنده" : "Live Demos"}</span>
                 <FiChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 shrink-0 ${
@@ -231,7 +231,7 @@ export default function Header({
                     onClick={() => setIsDemosOpen(false)}
                     className="block p-2.5 rounded-xl hover:bg-[var(--bg-elevated)] transition-colors text-start"
                   >
-                    <span className="block text-xs font-bold text-emerald-400">
+                    <span className="block text-xs font-bold text-[var(--pop)]">
                       {lang === "fa" ? "افزایش سرعت سایت (PageSpeed 100)" : "Speed Optimization (100)"}
                     </span>
                     <span className="block text-[11px] text-[var(--text-secondary)] mt-0.5">
@@ -310,9 +310,9 @@ export default function Header({
               rel="noopener noreferrer"
               className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-xl border transition-all hover:scale-105 active:scale-95 cursor-pointer font-mono whitespace-nowrap shrink-0"
               style={{
-                borderColor: "rgba(16, 185, 129, 0.4)",
-                backgroundColor: "rgba(16, 185, 129, 0.08)",
-                color: "#10b981",
+                borderColor: "var(--pop-border)",
+                backgroundColor: "var(--pop-soft)",
+                color: "var(--pop)",
               }}
               title={lang === "fa" ? "دانلود نسخه رسمی PDF رزومه آراد وفایی" : "Download Official PDF Resume"}
             >
@@ -423,7 +423,7 @@ export default function Header({
 
                     <div className="pt-2 flex flex-col gap-2">
             <span className="text-xs font-bold text-[var(--accent)] flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[var(--pop)] animate-pulse" />
               {lang === "fa" ? "دموهای زنده با ۳ تم اختصاصی:" : "Live Demos (3 Switchable Themes):"}
             </span>
             
@@ -464,7 +464,7 @@ export default function Header({
                 onClick={() => setIsOpen(false)}
                 className="p-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] text-xs text-[var(--text-primary)] hover:border-[var(--accent)] transition-all flex flex-col"
               >
-                <span className="font-bold text-emerald-400">{lang === "fa" ? "افزایش سرعت سایت (PageSpeed 100)" : "Speed Optimization (100)"}</span>
+                <span className="font-bold text-[var(--pop)]">{lang === "fa" ? "افزایش سرعت سایت (PageSpeed 100)" : "Speed Optimization (100)"}</span>
                 <span className="text-[10px] text-[var(--text-secondary)] mt-0.5">{lang === "fa" ? "لود زیر ۰.۸ ثانیه و رفع کندی" : "Sub-second load & Core Web Vitals"}</span>
               </Link>
 
@@ -496,9 +496,14 @@ export default function Header({
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setIsOpen(false)}
-            className="w-full text-center py-2.5 text-xs font-bold rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-400 flex items-center justify-center gap-2 active:scale-95 transition-all mt-2"
+            className="w-full text-center py-2.5 text-xs font-bold rounded-xl border flex items-center justify-center gap-2 active:scale-95 transition-all mt-2"
+            style={{
+              borderColor: "var(--pop-border)",
+              backgroundColor: "var(--pop-soft)",
+              color: "var(--pop)",
+            }}
           >
-            <FiDownload className="w-4 h-4 text-emerald-400" />
+            <FiDownload className="w-4 h-4" />
             <span>{lang === "fa" ? "دانلود رزومه رسمی آراد وفایی (PDF)" : "Download Official Resume (PDF)"}</span>
           </a>
 

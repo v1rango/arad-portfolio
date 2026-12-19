@@ -102,10 +102,17 @@ export default function Footer({ lang }: FooterProps) {
                 download="Arad-Vafaee-Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-emerald-400 hover:text-emerald-300 font-bold transition-colors inline-flex items-center gap-1.5"
+                className="font-bold transition-opacity hover:opacity-80 inline-flex items-center gap-1.5"
+                style={{ color: "var(--pop)" }}
               >
                 <span>{isFa ? "دانلود رزومه رسمی (PDF)" : "Download Official Resume (PDF)"}</span>
-                <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-emerald-500/10 border border-emerald-500/30">
+                <span
+                  className="text-[10px] font-mono px-1.5 py-0.2 rounded border"
+                  style={{
+                    backgroundColor: "var(--pop-soft)",
+                    borderColor: "var(--pop-border)",
+                  }}
+                >
                   440KB
                 </span>
               </a>
