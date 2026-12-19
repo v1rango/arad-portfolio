@@ -33,6 +33,10 @@ export const metadata: Metadata = {
 };
 
 export default function BlogArchivePage() {
+  const sortedPosts = [...BLOG_POSTS].sort(
+    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+  );
+
   const collectionSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -49,7 +53,7 @@ export default function BlogArchivePage() {
     },
     "mainEntity": {
       "@type": "ItemList",
-      "itemListElement": BLOG_POSTS.map((post, idx) => ({
+      "itemListElement": sortedPosts.map((post, idx) => ({
         "@type": "ListItem",
         "position": idx + 1,
         "url": `${SITE_URL}/blog/${post.slug}`,
@@ -97,7 +101,7 @@ export default function BlogArchivePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {BLOG_POSTS.map((post) => (
+            {sortedPosts.map((post) => (
               <article
                 key={post.slug}
                 className="bento-card p-6 sm:p-8 flex flex-col justify-between group hover:border-emerald-500/40 transition-all"

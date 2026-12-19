@@ -65,7 +65,7 @@ export default async function BlogPostPage({ params }: Props) {
     "headline": post.title,
     "description": post.excerpt,
     "datePublished": post.publishedAt,
-    "dateModified": new Date().toISOString(),
+    "dateModified": post.publishedAt,
     "author": {
       "@type": "Person",
       "@id": `${SITE_URL}/#person`,
