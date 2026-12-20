@@ -2,19 +2,20 @@ import { Metadata } from "next";
 import WebAppShowcaseClient from "@/components/demos/WebAppShowcaseClient";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import RelatedArticles from "@/components/RelatedArticles";
 import { SITE_URL, PERSONAL_DATA } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "طراحی وب‌اپلیکیشن اختصاصی، پنل مدیریت و سیستم اتوماسیون | آراد وفایی",
+  title: "طراحی وب‌اپلیکیشن و داشبورد اختصاصی (دموی زنده) | آراد وفایی",
   description:
-    "طراحی و مهندسی وب‌اپلیکیشن‌های پیشرفته، داشبوردهای مدیریتی و اتوماسیون‌های سازمانی با Next.js 16، NestJS و PostgreSQL. تاخیر پاسخگویی زیر ۵۰ میلی‌ثانیه، جداول داده بلادرنگ و امنیت بالا.",
+    "دموی زنده پنل مدیریت و اتوماسیون سازمانی با ۳ تم اختصاصی. توسعه وب‌اپلیکیشن با Next.js 16 و PostgreSQL، پاسخ سرور زیر ۵۰ms و مشاوره رایگان فنی.",
   alternates: {
     canonical: `${SITE_URL}/services/web-app`,
   },
   openGraph: {
-    title: "طراحی وب‌اپلیکیشن، پنل مدیریت و اتوماسیون سازمانی | آراد وفایی",
+    title: "طراحی وب‌اپلیکیشن و داشبورد اختصاصی (دموی زنده) | آراد وفایی",
     description:
-      "دموی زنده پنل داشبورد، خط لوله اتوماسیون تسک‌ها با ۳ تم اختصاصی و زمان پاسخ‌دهی سرور ۴۲ میلی‌ثانیه.",
+      "دموی زنده پنل مدیریت و خط لوله اتوماسیون تسک‌ها با ۳ تم اختصاصی و پاسخ‌دهی سرور زیر ۵۰ میلی‌ثانیه.",
     url: `${SITE_URL}/services/web-app`,
     siteName: `${PERSONAL_DATA.nameFa} — Digital Studio`,
     locale: "fa_IR",
@@ -49,6 +50,14 @@ export default function WebAppServicePage() {
 
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
           <WebAppShowcaseClient />
+          <div className="mt-16 pt-12 border-t border-[var(--border)]">
+            <RelatedArticles
+              slugs={[
+                "b2b-industrial-portals-din-calculators-architecture",
+                "interactive-web-tools-lead-generation-guide",
+              ]}
+            />
+          </div>
         </main>
 
         <Footer />

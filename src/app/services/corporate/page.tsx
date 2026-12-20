@@ -2,19 +2,20 @@ import { Metadata } from "next";
 import CorporateShowcaseClient from "@/components/demos/CorporateShowcaseClient";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import RelatedArticles from "@/components/RelatedArticles";
 import { SITE_URL, PERSONAL_DATA } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "طراحی سایت شرکتی و کلینیک‌های زیبایی | لود زیر ۱ ثانیه و سئو نوین — آراد وفایی",
+  title: "طراحی سایت شرکتی و کلینیک (۳ دموی زنده) | آراد وفایی",
   description:
-    "طراحی و توسعه وب‌سایت‌های شرکتی، هلدینگ‌ها، دفاتر حقوقی و کلینیک‌های زیبایی با Next.js 16. لود زیر ۰.۸ ثانیه، طراحی لوکس و اختصاصی، سیستم نوبت‌دهی آنلاین بدون رفرش و رتبه تضمینی در گوگل.",
+    "دموی تعاملی سایت شرکتی و کلینیک زیبایی با ۳ تم لوکس. لود زیر ۰.۸ ثانیه، نوبت‌دهی آنلاین بدون رفرش و سئوی AEO/GEO با نمره ۱۰۰ گوگل.",
   alternates: {
     canonical: `${SITE_URL}/services/corporate`,
   },
   openGraph: {
-    title: "طراحی سایت شرکتی، هلدینگ و کلینیک زیبایی | آراد وفایی",
+    title: "طراحی سایت شرکتی و کلینیک (۳ دموی زنده) | آراد وفایی",
     description:
-      "مشاهده دموی زنده و تعاملی با ۳ تم اختصاصی، رزرو آنلاین نوبت و سرعت خیره‌کننده با Next.js 16.",
+      "دموی تعاملی سایت شرکتی و کلینیک زیبایی با ۳ تم اختصاصی، نوبت‌دهی آنلاین بدون رفرش و سرعت خیره‌کننده Next.js 16.",
     url: `${SITE_URL}/services/corporate`,
     siteName: `${PERSONAL_DATA.nameFa} — Digital Studio`,
     locale: "fa_IR",
@@ -65,6 +66,14 @@ export default function CorporateServicePage() {
 
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
           <CorporateShowcaseClient />
+          <div className="mt-16 pt-12 border-t border-[var(--border)]">
+            <RelatedArticles
+              slugs={[
+                "nextjs-vs-wordpress-custom-web-development",
+                "interactive-web-tools-lead-generation-guide",
+              ]}
+            />
+          </div>
         </main>
 
         <Footer />

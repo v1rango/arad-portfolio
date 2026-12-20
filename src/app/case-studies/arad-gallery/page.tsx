@@ -17,16 +17,16 @@ import {
 import { FaTelegram } from "react-icons/fa";
 
 export const metadata: Metadata = {
-  title: "مطالعه موردی: رسیدن به رتبه ۱ گوگل در ۱۲ ساعت و تسخیر هوش مصنوعی | آراد وفایی",
+  title: "رتبه ۱ گوگل در ۱۲ ساعت با Next.js 16 (گزارش واقعی) | آراد وفایی",
   description:
-    "چگونه پورتفولیو آراد وفایی با معماری Next.js 16، سئوی نوین AEO/GEO و سرعت زیر ۰.۸ ثانیه در کمتر از ۱۲ ساعت رتبه ۱ گوگل را فتح کرد و به منبع معتبر هوش مصنوعی تبدیل شد.",
+    "تحلیل قدم‌به‌قدم معماری سئوی AEO/GEO، اسکیماهای JSON-LD و بهینه‌سازی Core Web Vitals که یک سایت واقعی را در ۱۲ ساعت به رتبه ۱ گوگل و پاسخ‌های AI رساند.",
   alternates: {
     canonical: `${SITE_URL}/case-studies/arad-gallery`,
   },
   openGraph: {
-    title: "مطالعه موردی: فتح رتبه ۱ گوگل در ۱۲ ساعت با Next.js 16 | آراد وفایی",
+    title: "رتبه ۱ گوگل در ۱۲ ساعت با Next.js 16 (گزارش واقعی) | آراد وفایی",
     description:
-      "تحلیل عمیق معماری فنی، متدهای سئوی AEO/GEO، بهینه‌سازی سرعت و نتایج ملموس در جذب ترافیک و فروش.",
+      "بررسی واقعی معماری فنی، متدهای سئوی AEO/GEO، گراف معنایی Schema.org و نتیجه ملموس در گوگل و موتورهای هوش مصنوعی.",
     url: `${SITE_URL}/case-studies/arad-gallery`,
     siteName: `${PERSONAL_DATA.nameFa} — Case Studies`,
     locale: "fa_IR",

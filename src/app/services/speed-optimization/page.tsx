@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PersianContentShell from "@/components/PersianContentShell";
+import RelatedArticles from "@/components/RelatedArticles";
 import SpeedGauge from "@/components/demos/SpeedGauge";
 import { SITE_URL, PERSONAL_DATA } from "@/lib/constants";
 import Link from "next/link";
@@ -228,6 +229,15 @@ export default function SpeedOptimizationPage() {
                 </p>
               </div>
             </div>
+          </div>
+
+          <div className="pt-4">
+            <RelatedArticles
+              slugs={[
+                "google-pagespeed-100-core-web-vitals-guide",
+                "nextjs-vs-wordpress-custom-web-development",
+              ]}
+            />
           </div>
         </PersianContentShell>
 

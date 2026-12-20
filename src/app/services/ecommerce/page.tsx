@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import EcommerceShowcaseClient from "@/components/demos/EcommerceShowcaseClient";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import RelatedArticles from "@/components/RelatedArticles";
 import { SITE_URL, PERSONAL_DATA } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -49,6 +50,14 @@ export default function EcommerceServicePage() {
 
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
           <EcommerceShowcaseClient />
+          <div className="mt-16 pt-12 border-t border-[var(--border)]">
+            <RelatedArticles
+              slugs={[
+                "why-ecommerce-crashes-during-sales-headless-solution",
+                "google-pagespeed-100-core-web-vitals-guide",
+              ]}
+            />
+          </div>
         </main>
 
         <Footer />

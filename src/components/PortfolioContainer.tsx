@@ -12,6 +12,7 @@ import { useThemeLanguage } from "@/context/ThemeLanguageContext";
 const Projects = dynamic(() => import("@/components/Projects"));
 const Testimonials = dynamic(() => import("@/components/Testimonials"));
 const FAQ = dynamic(() => import("@/components/FAQ"));
+const RelatedArticles = dynamic(() => import("@/components/RelatedArticles"));
 
 export default function PortfolioContainer() {
   const { theme, setTheme, lang, setLang } = useThemeLanguage();
@@ -58,6 +59,11 @@ export default function PortfolioContainer() {
         {/* Frequently Asked Questions */}
         <div className="section-deferred">
           <FAQ lang={lang} />
+        </div>
+
+        {/* Latest Engineering Articles (Internal Linking to all blog posts) */}
+        <div className="section-deferred">
+          <RelatedArticles compact lang={lang} />
         </div>
 
         {/* Minimal Executive Quick CTA Banner */}

@@ -15,16 +15,16 @@ import {
 } from "react-icons/fi";
 
 export const metadata: Metadata = {
-  title: "پایگاه دانش مهندسی و مقالات تخصصی وب و سئو نوین | آراد وفایی",
+  title: "مقالات تخصصی Next.js 16، سئو AI و ربات تلگرام | آراد وفایی",
   description:
-    "مجموعه مقالات تخصصی، تحلیل‌های معماری Next.js 16، راهنمای سئو برای هوش مصنوعی (AEO & GEO)، و بهینه‌سازی سرعت Core Web Vitals توسط آراد وفایی.",
+    "۸ راهنمای کاربردی درباره مقایسه Next.js و وردپرس، سئو برای ChatGPT/Perplexity، سرعت ۱۰۰ لایت‌هاوس، ربات تلگرام هوشمند و پورتال‌های صنعتی B2B.",
   alternates: {
     canonical: `${SITE_URL}/blog`,
   },
   openGraph: {
-    title: "پایگاه دانش مهندسی وب، Next.js و سئو هوش مصنوعی | آراد وفایی",
+    title: "مقالات تخصصی Next.js 16، سئو AI و ربات تلگرام | آراد وفایی",
     description:
-      "مقالات عمیق، مقایسه‌های فنی و تکنیک‌های اختصاصی ارتقای پرفورمنس و تسخیر موتورهای جستجو و هوش مصنوعی.",
+      "راهنماهای فنی و مقایسه‌های واقعی درباره Next.js 16، سئوی AEO/GEO، افزایش سرعت سایت و اتوماسیون هوش مصنوعی.",
     url: `${SITE_URL}/blog`,
     siteName: `${PERSONAL_DATA.nameFa} — Tech Blog`,
     locale: "fa_IR",

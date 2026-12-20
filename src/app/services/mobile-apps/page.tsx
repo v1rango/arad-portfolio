@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PersianContentShell from "@/components/PersianContentShell";
+import RelatedArticles from "@/components/RelatedArticles";
 import { SITE_URL, PERSONAL_DATA } from "@/lib/constants";
 import Link from "next/link";
 import {
@@ -15,16 +16,16 @@ import {
 import { FaTelegram, FaWhatsapp, FaApple, FaAndroid } from "react-icons/fa";
 
 export const metadata: Metadata = {
-  title: "طراحی اپلیکیشن موبایل اختصاصی (اندروید و iOS) | آراد وفایی",
+  title: "طراحی اپلیکیشن اندروید و آیفون بدون تحریم (PWA) | آراد وفایی",
   description:
-    "طراحی و ساخت اپلیکیشن‌های موبایل فوق‌سریع برای اندروید و آیفون (iOS). معماری مدرن PWA و React Native، نصب مستقیم بدون نیاز به استورها، نوتیفیکیشن لحظه‌ای و عملکرد آفلاین.",
+    "ساخت اپلیکیشن سریع ۶۰ فریم برای اندروید و iOS بدون نیاز به اپ‌استور و بدون هزینه دلاری. نصب مستقیم، نوتیفیکیشن لحظه‌ای و همگام‌سازی آنی با سایت.",
   alternates: {
     canonical: `${SITE_URL}/services/mobile-apps`,
   },
   openGraph: {
-    title: "طراحی اپلیکیشن موبایل اندروید و آیفون | آراد وفایی",
+    title: "طراحی اپلیکیشن اندروید و آیفون بدون تحریم (PWA) | آراد وفایی",
     description:
-      "ساخت اپلیکیشن موبایل اختصاصی با عملکرد نیتیو ۶۰ فریم بر ثانیه، بدون تحریم‌های اپ استور و گوگل پلی با استک مدرن.",
+      "ساخت اپلیکیشن موبایل ۶۰ فریم برای اندروید و iOS بدون تحریم اپ‌استور و گوگل‌پلی با نصب مستقیم و عملکرد آفلاین.",
     url: `${SITE_URL}/services/mobile-apps`,
     siteName: `${PERSONAL_DATA.nameFa} — Mobile Apps`,
     locale: "fa_IR",
@@ -210,6 +211,15 @@ export default function MobileAppsPage() {
                 </p>
               </div>
             </div>
+          </div>
+
+          <div className="pt-4">
+            <RelatedArticles
+              slugs={[
+                "pwa-vs-native-mobile-apps-iran-guide",
+                "google-pagespeed-100-core-web-vitals-guide",
+              ]}
+            />
           </div>
         </PersianContentShell>
 

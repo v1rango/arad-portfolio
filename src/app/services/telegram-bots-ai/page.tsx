@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PersianContentShell from "@/components/PersianContentShell";
+import RelatedArticles from "@/components/RelatedArticles";
 import { SITE_URL, PERSONAL_DATA } from "@/lib/constants";
 import Link from "next/link";
 import {
@@ -13,16 +14,16 @@ import {
 import { FaTelegram, FaWhatsapp, FaRobot } from "react-icons/fa";
 
 export const metadata: Metadata = {
-  title: "طراحی ربات تلگرام اختصاصی و اتوماسیون هوش مصنوعی | آراد وفایی",
+  title: "اتوماسیون با ربات تلگرام و هوش مصنوعی (سفارش اختصاصی) | آراد وفایی",
   description:
-    "طراحی و برنامه‌نویسی انواع ربات تلگرام اختصاصی (فروشگاهی، پشتیبانی، استعلام و شرکتی) متصل به دیتابیس سایت، درگاه بانکی شتاب و مدل‌های هوش مصنوعی (OpenAI, Gemini).",
+    "سفارش طراحی و پیاده‌سازی اتوماسیون با ربات تلگرام متصل به هوش مصنوعی (Gemini/OpenAI)، دیتابیس و درگاه پرداخت. فروش و پشتیبانی ۲۴ ساعته بدون قطعی.",
   alternates: {
     canonical: `${SITE_URL}/services/telegram-bots-ai`,
   },
   openGraph: {
-    title: "ساخت ربات تلگرام و اتوماسیون هوش مصنوعی | آراد وفایی",
+    title: "اتوماسیون با ربات تلگرام و هوش مصنوعی (سفارش اختصاصی) | آراد وفایی",
     description:
-      "توسعه ربات‌های تلگرام پیشرفته با پردازش زبان طبیعی هوش مصنوعی، اتصال به درگاه پرداخت و پنل مدیریت متمرکز.",
+      "سفارش طراحی ربات تلگرام پیشرفته متصل به Gemini و OpenAI، دیتابیس سایت و درگاه پرداخت بانکی با پایداری ۹۹.۹٪.",
     url: `${SITE_URL}/services/telegram-bots-ai`,
     siteName: `${PERSONAL_DATA.nameFa} — Telegram & AI`,
     locale: "fa_IR",
@@ -223,6 +224,15 @@ export default function TelegramBotsPage() {
                 </p>
               </div>
             </div>
+          </div>
+
+          <div className="pt-4">
+            <RelatedArticles
+              slugs={[
+                "telegram-bots-ai-automation-business-guide",
+                "ai-search-optimization-aeo-geo-guide",
+              ]}
+            />
           </div>
         </PersianContentShell>
 
