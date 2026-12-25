@@ -22,14 +22,18 @@ export default function FAQ({ lang }: FAQProps) {
   const hiddenCount = FAQ_LIST.length - INITIAL_VISIBLE_COUNT;
 
   return (
-    <section id="faq" className="py-20 px-4 sm:px-6 lg:px-8 border-t border-[var(--border)]/20 relative">
+    <section id="faq" className="py-20 px-4 sm:px-6 lg:px-8 relative overflow-x-clip">
+      <div
+        className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[var(--border-hover)] to-transparent scroll-divider-draw"
+        aria-hidden="true"
+      />
       <div className="max-w-4xl mx-auto">
         
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <div className="telemetry-pill mb-3">
-            <FiHelpCircle className="w-3.5 h-3.5 text-[var(--accent)]" />
-            <span>{isFa ? "پاسخ مستقیم AEO به پرسش‌های کلیدی" : "DIRECT_KNOWLEDGE // AEO_CAPSULES"}</span>
+        <div className="text-center mb-16 scroll-heading-reveal">
+          <div className="telemetry-pill mb-3" style={{ borderColor: "var(--iris-border)" }}>
+            <FiHelpCircle className="w-3.5 h-3.5" style={{ color: "var(--iris)" }} />
+            <span style={{ color: "var(--iris)" }}>{isFa ? "پاسخ مستقیم AEO به پرسش‌های کلیدی" : "DIRECT_KNOWLEDGE // AEO_CAPSULES"}</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">
             {isFa ? "پرسش‌های پرتکرار فنی و پروژه‌ای" : "Frequently Asked Questions & Technical FAQ"}
@@ -48,7 +52,7 @@ export default function FAQ({ lang }: FAQProps) {
             return (
               <div
                 key={faq.id}
-                className="architectural-card transition-all relative overflow-hidden"
+                className="architectural-card transition-all relative overflow-hidden scroll-strip-reveal"
               >
                 <button
                   onClick={() => toggleItem(faq.id)}
@@ -57,13 +61,24 @@ export default function FAQ({ lang }: FAQProps) {
                   id={`faq-question-${faq.id}`}
                   className="w-full text-right rtl:text-right ltr:text-left p-5 sm:p-6 flex items-center justify-between gap-4 font-bold text-sm sm:text-base hover:text-[var(--accent)] transition-colors cursor-pointer text-[var(--text-primary)]"
                 >
-                  <span className="font-mono text-xs text-[var(--text-secondary)] shrink-0" aria-hidden="true">
+                  <span
+                    className="font-mono text-xs shrink-0"
+                    style={{ color: isOpen ? "var(--iris)" : "var(--text-secondary)" }}
+                    aria-hidden="true"
+                  >
                     {`0${index + 1}`}
                   </span>
                   <h3 className="font-bold text-sm sm:text-base text-inherit m-0 p-0 flex-1">
                     {isFa ? faq.qFa : faq.qEn}
                   </h3>
-                  <span className="text-base text-[var(--accent)] font-mono w-7 h-7 flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] transition-transform duration-200 shrink-0">
+                  <span
+                    className="text-base font-mono w-7 h-7 flex items-center justify-center rounded-lg border transition-all duration-200 shrink-0"
+                    style={{
+                      borderColor: isOpen ? "var(--iris-border)" : "var(--border)",
+                      backgroundColor: isOpen ? "var(--iris-soft)" : "var(--bg-elevated)",
+                      color: isOpen ? "var(--iris)" : "var(--accent)",
+                    }}
+                  >
                     {isOpen ? "−" : "+"}
                   </span>
                 </button>

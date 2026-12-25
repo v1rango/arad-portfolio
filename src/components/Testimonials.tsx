@@ -11,11 +11,15 @@ export default function Testimonials({ lang }: TestimonialsProps) {
   const isFa = lang === "fa";
 
   return (
-    <section id="testimonials" className="py-20 px-4 sm:px-6 lg:px-8 border-t border-[var(--border)]/20 relative">
+    <section id="testimonials" className="py-20 px-4 sm:px-6 lg:px-8 relative overflow-x-clip">
+      <div
+        className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[var(--border-hover)] to-transparent scroll-divider-draw"
+        aria-hidden="true"
+      />
       <div className="max-w-6xl mx-auto">
         
         {/* Section Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-16 scroll-heading-reveal">
           <div className="telemetry-pill mb-3">
             <FiMessageSquare className="w-3.5 h-3.5 text-[var(--accent)]" />
             <span>{isFa ? "بازخورد رسمی مدیران فنی و کارفرمایان" : "CLIENT_TELEMETRY // VERIFIED_REVIEWS"}</span>
@@ -31,7 +35,7 @@ export default function Testimonials({ lang }: TestimonialsProps) {
         </div>
 
         {/* Testimonials Architectural Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="scroll-perspective grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {TESTIMONIALS_DATA.map((item, index) => {
             const displayName = isFa ? (item.nameFa || item.name) : (item.nameEn || item.name);
             const displayRole = isFa ? (item.roleFa || item.role) : (item.roleEn || item.role);
@@ -41,21 +45,28 @@ export default function Testimonials({ lang }: TestimonialsProps) {
             return (
               <div
                 key={item.id}
-                className="architectural-card p-6 flex flex-col justify-between group relative"
+                className={`architectural-card p-6 flex flex-col justify-between group relative ${
+                  index % 2 === 1 ? "scroll-3d-card-alt" : "scroll-3d-card"
+                }`}
               >
                 {/* CAD Technical Marks */}
-                <span className="cad-corner-tl" aria-hidden="true">+</span>
+                <span className="cad-corner-tl" style={{ color: "var(--mint)" }} aria-hidden="true">+</span>
                 <span className="cad-corner-tr font-mono" aria-hidden="true">{`REV//0${index + 1}`}</span>
 
                 <div>
                   <div className="flex items-center justify-between mb-4 mt-2">
-                    <div className="flex items-center gap-1 text-zinc-300" aria-label={`Rating: ${item.rating} out of 5 stars`} role="img">
+                    <div className="flex items-center gap-1" style={{ color: "var(--mint)" }} aria-label={`Rating: ${item.rating} out of 5 stars`} role="img">
                       {Array.from({ length: item.rating }).map((_, i) => (
                         <span key={i} className="text-xs" aria-hidden="true">★</span>
                       ))}
                     </div>
                     <span
-                      className="text-[10px] font-mono px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text-secondary)]"
+                      className="text-[10px] font-mono px-2.5 py-0.5 rounded-full border"
+                      style={{
+                        borderColor: "var(--mint-border)",
+                        backgroundColor: "var(--mint-soft)",
+                        color: "var(--mint)",
+                      }}
                     >
                       {isFa ? "تأیید شده" : "VERIFIED"}
                     </span>

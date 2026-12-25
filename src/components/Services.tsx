@@ -33,6 +33,13 @@ const demoUrlMap: Record<string, { href: string; labelFa: string; labelEn: strin
   "mobile-apps": { href: "/services/mobile-apps", labelFa: "اپلیکیشن موبایل", labelEn: "Mobile Apps" },
 };
 
+const serviceToneMap: Record<string, { color: string; soft: string; border: string }> = {
+  "custom-web": { color: "var(--pop)", soft: "var(--pop-soft)", border: "var(--pop-border)" },
+  "ai-seo": { color: "var(--iris)", soft: "var(--iris-soft)", border: "var(--iris-border)" },
+  "speed-optimization": { color: "var(--mint)", soft: "var(--mint-soft)", border: "var(--mint-border)" },
+  "fullstack-platforms": { color: "var(--pop)", soft: "var(--pop-soft)", border: "var(--pop-border)" },
+};
+
 export default function Services({ lang }: ServicesProps) {
   const isFa = lang === "fa";
   const [viewMode, setViewMode] = useState<"client" | "tech">("client");
@@ -44,11 +51,15 @@ export default function Services({ lang }: ServicesProps) {
   };
 
   return (
-    <section id="services" className="py-20 px-4 sm:px-6 lg:px-8 border-t border-[var(--border)]/20 relative">
+    <section id="services" className="py-20 px-4 sm:px-6 lg:px-8 relative overflow-x-clip">
+      <div
+        className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[var(--border-hover)] to-transparent scroll-divider-draw"
+        aria-hidden="true"
+      />
       <div className="max-w-6xl mx-auto">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 scroll-heading-reveal">
           <div>
             <div className="telemetry-pill mb-3">
               <FiLayers className="w-3.5 h-3.5 text-[var(--accent)]" />
@@ -90,31 +101,49 @@ export default function Services({ lang }: ServicesProps) {
         </div>
 
         {/* 6 Core Services Architectural Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="scroll-perspective grid grid-cols-1 md:grid-cols-2 gap-6">
           {SERVICES_DATA.map((service, index) => {
             const IconComponent = iconMap[service.icon];
+            const tone = serviceToneMap[service.id] ?? serviceToneMap["custom-web"];
 
             return (
               <div
                 key={service.id}
                 onMouseMove={handleMouseMove}
-                className="architectural-card spotlight-card p-6 sm:p-8 flex flex-col justify-between group relative"
+                style={{ "--spot-color": tone.soft } as React.CSSProperties}
+                className={`architectural-card spotlight-card p-6 sm:p-8 flex flex-col justify-between group relative ${
+                  index % 2 === 1 ? "scroll-3d-card-alt" : "scroll-3d-card"
+                }`}
               >
                 {/* CAD Technical Corner Accents */}
-                <span className="cad-corner-tl" aria-hidden="true">+</span>
+                <span className="cad-corner-tl" style={{ color: tone.color }} aria-hidden="true">+</span>
                 <span className="cad-corner-tr font-mono" aria-hidden="true">{`SYS//0${index + 1}`}</span>
 
                 {/* Subtle Watermark Index */}
-                <div className="absolute -bottom-6 -right-2 text-8xl font-mono font-black select-none pointer-events-none opacity-[0.03] text-[var(--text-primary)]" aria-hidden="true">
+                <div className="absolute -bottom-6 -right-2 text-8xl font-mono font-black select-none pointer-events-none opacity-[0.04] scroll-watermark-parallax" style={{ color: tone.color }} aria-hidden="true">
                   0{index + 1}
                 </div>
 
                 <div>
                   <div className="flex items-center justify-between mb-5 mt-2">
-                    <div className="w-12 h-12 rounded-2xl flex items-center justify-center border transition-all duration-300 group-hover:scale-105 shadow-sm bg-[var(--bg-elevated)] border-[var(--border)] text-[var(--accent)]">
+                    <div
+                      className="w-12 h-12 rounded-2xl flex items-center justify-center border transition-all duration-300 group-hover:scale-105 shadow-sm"
+                      style={{
+                        backgroundColor: tone.soft,
+                        borderColor: tone.border,
+                        color: tone.color,
+                      }}
+                    >
                       <IconComponent className="w-6 h-6" />
                     </div>
-                    <span className="text-[11px] font-mono px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text-secondary)]">
+                    <span
+                      className="text-[11px] font-mono px-3 py-1 rounded-full border"
+                      style={{
+                        borderColor: tone.border,
+                        backgroundColor: tone.soft,
+                        color: tone.color,
+                      }}
+                    >
                       {isFa ? service.tagFa : service.tagEn}
                     </span>
                   </div>
@@ -137,7 +166,7 @@ export default function Services({ lang }: ServicesProps) {
                   <ul className="space-y-2.5 mb-8">
                     {(isFa ? service.benefitsFa : service.benefitsEn).map((benefit, i) => (
                       <li key={i} className="flex items-start gap-2.5 text-xs sm:text-[13px] text-[var(--text-secondary)]">
-                        <FiCheckCircle className="w-4 h-4 text-[var(--text-primary)] flex-shrink-0 mt-0.5" />
+                        <FiCheckCircle className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: tone.color }} />
                         <span>{benefit}</span>
                       </li>
                     ))}

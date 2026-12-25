@@ -9,7 +9,7 @@ import Footer from "@/components/Footer";
 import FloatingMobileBar from "@/components/FloatingMobileBar";
 import { useThemeLanguage } from "@/context/ThemeLanguageContext";
 
-const Projects = dynamic(() => import("@/components/Projects"));
+const LiveDemosShowcase = dynamic(() => import("@/components/LiveDemosShowcase"));
 const Testimonials = dynamic(() => import("@/components/Testimonials"));
 const FAQ = dynamic(() => import("@/components/FAQ"));
 const RelatedArticles = dynamic(() => import("@/components/RelatedArticles"));
@@ -38,38 +38,36 @@ export default function PortfolioContainer() {
       />
       
       <main className="space-y-12 sm:space-y-16">
-        {/* Formal Typographic Hero */}
         <Hero lang={lang} />
 
-        {/* Core Services Section */}
-        <div className="section-deferred">
+        <div>
           <Services lang={lang} />
         </div>
 
-        {/* Featured Case Studies & Projects */}
-        <div className="section-deferred">
-          <Projects lang={lang} />
+        <div>
+          <LiveDemosShowcase lang={lang} />
         </div>
 
-        {/* Client Reviews & Verified Outcomes */}
-        <div className="section-deferred">
+        <div>
           <Testimonials lang={lang} />
         </div>
 
-        {/* Frequently Asked Questions */}
-        <div className="section-deferred">
+        <div>
           <FAQ lang={lang} />
         </div>
 
-        {/* Latest Engineering Articles (Internal Linking to all blog posts) */}
-        <div className="section-deferred">
+        <div>
           <RelatedArticles compact lang={lang} />
         </div>
 
-        {/* Minimal Executive Quick CTA Banner */}
-        <div className="section-deferred">
-          <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-            <div className="architectural-card p-8 sm:p-14 text-center space-y-6 shadow-2xl relative overflow-hidden">
+        <div>
+          <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 scroll-perspective">
+            <div className="architectural-card p-8 sm:p-14 text-center space-y-6 shadow-2xl relative overflow-hidden scroll-3d-card">
+              <div
+                className="absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[220px] rounded-full blur-[100px] pointer-events-none opacity-60"
+                style={{ background: "radial-gradient(ellipse at center, var(--pop-soft), var(--iris-soft) 55%, transparent 80%)" }}
+                aria-hidden="true"
+              />
               <span className="cad-corner-tl" aria-hidden="true">+</span>
               <span className="cad-corner-tr font-mono" aria-hidden="true">DISPATCH//Q1</span>
 
@@ -78,7 +76,7 @@ export default function PortfolioContainer() {
                 <span>{isFa ? "آماده پذیرش و مهندسی پروژه" : "SYSTEM_READY // INITIATE_PROJECT"}</span>
               </div>
 
-              <h2 className="text-xl sm:text-3xl font-black text-[var(--text-primary)]">
+              <h2 className="text-xl sm:text-3xl font-black text-[var(--text-primary)] scroll-glow-text">
                 {isFa ? "آماده‌اید پروژه خود را با استاندارد جهانی پیاده‌سازی کنید؟" : "Ready to Engineer Your Next Digital Milestone?"}
               </h2>
               <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-xl mx-auto leading-relaxed">

@@ -39,9 +39,9 @@ export default function RelatedArticles({
       dir={isFa ? "rtl" : "ltr"}
       aria-label={isFa ? headingFa : headingEn}
     >
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8 scroll-heading-reveal">
         <div className="space-y-1.5">
-          <p className="text-[11px] font-mono tracking-wider uppercase" style={{ color: "var(--pop)" }}>
+          <p className="text-[11px] font-mono tracking-wider uppercase" style={{ color: "var(--iris)" }}>
             {isFa ? "پایگاه دانش مهندسی" : "ENGINEERING_LOG"}
           </p>
           <h2 className="text-xl sm:text-2xl font-black text-[var(--text-primary)]">
@@ -70,11 +70,11 @@ export default function RelatedArticles({
             href={`/blog/${post.slug}`}
             prefetch={false}
             dir="rtl"
-            className="architectural-card p-5 flex flex-col justify-between gap-3 group hover:border-[var(--pop-border)] transition-colors text-right"
+            className="architectural-card p-5 flex flex-col justify-between gap-3 group hover:border-[var(--pop-border)] transition-colors text-right scroll-strip-reveal"
           >
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--text-muted)]">
-                <span className="font-semibold text-[var(--text-secondary)]">{post.category}</span>
+                <span className="font-semibold" style={{ color: "var(--iris)" }}>{post.category}</span>
                 <span className="inline-flex items-center gap-1 font-mono shrink-0">
                   <FiClock className="w-3 h-3" />
                   <span>{post.readTime}</span>

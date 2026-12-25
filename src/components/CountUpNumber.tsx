@@ -6,12 +6,14 @@ interface CountUpNumberProps {
   value: string;
   duration?: number;
   className?: string;
+  style?: React.CSSProperties;
 }
 
 export default function CountUpNumber({
   value,
   duration = 1400,
   className = "",
+  style,
 }: CountUpNumberProps) {
   const elementRef = useRef<HTMLSpanElement>(null);
   const hasAnimated = useRef(false);
@@ -74,7 +76,7 @@ export default function CountUpNumber({
   }, [value, duration]);
 
   return (
-    <span ref={elementRef} className={`inline-block ${className}`} dir="ltr">
+    <span ref={elementRef} className={`inline-block ${className}`} style={style} dir="ltr">
       {value}
     </span>
   );

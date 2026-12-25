@@ -54,11 +54,11 @@ export default function Projects({ lang }: ProjectsProps) {
   const isFa = lang === "fa";
 
   return (
-    <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8 border-t border-[var(--border)]/20 relative">
+    <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8 border-t border-[var(--border)]/20 relative overflow-x-clip">
       <div className="max-w-6xl mx-auto">
         
         {/* Section Header */}
-        <div className="text-center mb-14">
+        <div className="text-center mb-14 scroll-heading-reveal">
           <div className="telemetry-pill mb-3">
             <FiLayers className="w-3.5 h-3.5 text-[var(--accent)]" />
             <span>{isFa ? "پروژه‌های شاخص مهندسی و عملکرد سنجیده‌شده" : "FLAGSHIP_SYSTEMS // VERIFIED"}</span>
@@ -74,18 +74,20 @@ export default function Projects({ lang }: ProjectsProps) {
         </div>
 
         {/* Project Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="scroll-perspective grid grid-cols-1 lg:grid-cols-2 gap-6">
           {FEATURED_PROJECTS.map((proj, index) => (
             <div
               key={proj.id}
-              className="architectural-card p-6 sm:p-8 flex flex-col justify-between group relative"
+              className={`architectural-card p-6 sm:p-8 flex flex-col justify-between group relative ${
+                index % 2 === 1 ? "scroll-3d-card-alt" : "scroll-3d-card"
+              }`}
             >
               {/* CAD Corner Accents */}
               <span className="cad-corner-tl" aria-hidden="true">+</span>
               <span className="cad-corner-tr font-mono" aria-hidden="true">{`PROJ//0${index + 1}`}</span>
 
               {/* Watermark Index */}
-              <div className="absolute -bottom-6 -right-2 text-8xl font-mono font-black select-none pointer-events-none opacity-[0.03] text-[var(--text-primary)]" aria-hidden="true">
+              <div className="absolute -bottom-6 -right-2 text-8xl font-mono font-black select-none pointer-events-none opacity-[0.03] text-[var(--text-primary)] scroll-watermark-parallax" aria-hidden="true">
                 0{index + 1}
               </div>
 

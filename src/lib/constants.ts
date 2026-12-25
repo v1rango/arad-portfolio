@@ -360,7 +360,6 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     category: "ai-seo",
     githubUrl: "https://github.com/v1rango/arad-portfolio",
     demoUrl: SITE_URL,
-    caseStudyUrl: "/case-studies/arad-gallery",
     image: "/projects/geo-portfolio.webp",
   },
   {

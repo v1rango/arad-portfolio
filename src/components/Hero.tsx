@@ -45,14 +45,28 @@ export default function Hero({ lang }: HeroProps) {
   ];
 
   return (
-    <section id="hero" className="relative pt-12 sm:pt-16 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <section id="hero" className="relative isolate pt-12 sm:pt-16 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <div className="absolute inset-0 -z-20 overflow-hidden pointer-events-none" aria-hidden="true">
+        <div className="relative w-full h-full hero-bg-parallax">
+          <Image
+            src="/hero-bg.webp"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-bottom hero-bg-image"
+          />
+        </div>
+        <div className="absolute inset-0 hero-bg-scrim" />
+      </div>
+
       {/* Dynamic Ambient Glow Behind Hero */}
       <div
         className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] sm:w-[850px] h-[400px] blur-[120px] rounded-full pointer-events-none animate-ambient-glow -z-10"
-        style={{ background: "radial-gradient(ellipse at center, var(--pop-soft), transparent 70%)" }}
+        style={{ background: "radial-gradient(ellipse at center, var(--pop-soft), var(--iris-soft) 50%, transparent 72%)" }}
       />
 
-      <div className="max-w-5xl mx-auto flex flex-col items-center text-center z-10">
+      <div className="relative max-w-5xl mx-auto flex flex-col items-center text-center z-10">
         
         {/* Avatar with Minimal Status Ring */}
         <div className="relative mb-6">
@@ -99,7 +113,7 @@ export default function Hero({ lang }: HeroProps) {
             >
               معماری وب‌سایت‌های فوق‌سریع،
               <br className="hidden sm:inline" />
-              وب‌اپلیکیشن‌ها و <span className="text-gradient-silver">اتوماسیون هوش مصنوعی</span>
+              وب‌اپلیکیشن‌ها و <span className="text-gradient-brand">اتوماسیون هوش مصنوعی</span>
             </h1>
           ) : (
             <h1
@@ -108,7 +122,7 @@ export default function Hero({ lang }: HeroProps) {
             >
               Architecting Ultra-Fast Websites,
               <br className="hidden sm:inline" />
-              Web Applications & <span className="text-gradient-silver">AI Automation</span>
+              Web Applications & <span className="text-gradient-brand">AI Automation</span>
             </h1>
           )}
         </div>
@@ -185,22 +199,27 @@ export default function Hero({ lang }: HeroProps) {
 
         {/* 4 Quantitative Metrics with CAD Precision Styling */}
         <div className="w-full grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mb-12 animate-fade-in-up [animation-duration:1000ms]">
-          {PERSONAL_DATA.metrics.map((metric, i) => (
-            <div
-              key={i}
-              className="architectural-card p-4 sm:p-5 flex flex-col items-center justify-center text-center group"
-            >
-              <span className="cad-corner-tl text-[var(--pop)]" aria-hidden="true">+</span>
-              <span className="cad-corner-tr" aria-hidden="true">{`0${i + 1}`}</span>
-              <CountUpNumber
-                value={metric.value}
-                className="text-xl sm:text-2xl font-black font-mono text-[var(--text-primary)]"
-              />
-              <span className="text-xs mt-1.5 font-medium" style={{ color: "var(--text-secondary)" }}>
-                {isFa ? metric.labelFa : metric.labelEn}
-              </span>
-            </div>
-          ))}
+          {PERSONAL_DATA.metrics.map((metric, i) => {
+            const metricColors = ["var(--mint)", "var(--pop)", "var(--text-primary)", "var(--iris)"];
+            const accentColor = metricColors[i] ?? "var(--pop)";
+            return (
+              <div
+                key={i}
+                className="architectural-card p-4 sm:p-5 flex flex-col items-center justify-center text-center group backdrop-blur-md"
+              >
+                <span className="cad-corner-tl" style={{ color: accentColor }} aria-hidden="true">+</span>
+                <span className="cad-corner-tr" aria-hidden="true">{`0${i + 1}`}</span>
+                <CountUpNumber
+                  value={metric.value}
+                  className="text-xl sm:text-2xl font-black font-mono"
+                  style={{ color: accentColor }}
+                />
+                <span className="text-xs mt-1.5 font-medium" style={{ color: "var(--text-secondary)" }}>
+                  {isFa ? metric.labelFa : metric.labelEn}
+                </span>
+              </div>
+            );
+          })}
         </div>
 
         {/* 3 Engineering Trust Indicators with Hardware Pill Styling */}
